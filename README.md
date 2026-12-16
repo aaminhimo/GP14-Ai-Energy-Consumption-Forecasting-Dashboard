@@ -1,90 +1,84 @@
-# AI Energy Consumption Forecasting Dashboard
+# GP14 – AI Energy Consumption Forecasting Dashboard
 
 ## 1. Group information
 
 | | |
 |---|---|
-| Group | **14** |
+| Group | **GP14** |
 | Case study | AI Energy Consumption Forecasting Dashboard |
 | Course | CS13477 Software Engineering, Fall 2026 (PSUT) |
 | Instructor | Dr. Samer El Kababji |
 
-| Member | Student ID | Main responsibility |
-|---|---|---|
-| Mohammad Wadi | 20230719 | Data layer: ingestion, database, data API, ERD/DFD, data tests |
-| Kareem Qasmiya | 20230035 | Frontend dashboard, use case descriptions, UI/system tests |
-| Mohammad Harbieh | 20230440 | ML pipeline and prediction service, `ml_pipeline.md`, model tests |
-| Amin Himo | 202301238 | Architecture/UML, documentation, traceability, repo admin, report |
+| Member | Student ID |
+|---|---|
+| Mohammad Wadi | 20230719 |
+| Kareem Qasmiya | 20230035 |
+| Mohammad Harbieh | 20230440 |
+| Amin Himo | 202301238 |
 
 ## 2. Project overview
 
-- **Purpose:** analyse building and environmental measurements and predict appliance energy use (Wh).
-- **Expected final outcome:** web dashboard with historical data, predicted consumption, actual-vs-predicted comparison, what-if and simulated live predictions, alerts and reports.
-- **Technology:** Python 3.11, FastAPI, SQLAlchemy/SQLite, pandas, scikit-learn, HTML/JS + Plotly.js, pytest; Mermaid for diagrams; Claude Code as the coding agent.
+- **System purpose:** analyse building and environmental measurements and predict appliance energy use (Wh).
+- **Expected final outcome:** a web dashboard showing historical measurements, predicted consumption, actual-vs-predicted comparison, what-if and simulated live predictions, alerts and reports.
+- **Main technology/tools:** Python 3.11, FastAPI, SQLAlchemy/SQLite, pandas, scikit-learn, HTML/JS + Plotly.js, pytest; Mermaid and SVG diagrams; coding agents: Claude Code (Claude Opus 5.5) and ChatGPT.
 - **Dataset:** [UCI Appliances Energy Prediction](https://archive.ics.uci.edu/dataset/374/appliances+energy+prediction) (CC BY 4.0), 19,735 rows at 10-minute steps.
 
 ## 3. Architecture and diagrams
 
 | Diagram | Description |
 |---|---|
-| [Use case diagram and descriptions](docs/architecture/use_cases.md) | Actors and the seven use cases UC-01…UC-07 |
-| [C4 L1: System Context](docs/architecture/c4_context.md) | Users, the dashboard, and the UCI data source |
+| [Architecture overview](docs/architecture.md) | Summary of the architecture and links to every diagram page |
+| [Use case diagram](uml/use%20case/usecase.svg) | Energy Manager, Administrator and UCI Repository with use cases UC-01…UC-07 |
+| [Use case descriptions](docs/requirements.md#use-cases) | Short description of each use case |
+| [C4 L1: System Context](docs/architecture/c4_context.md) | Users, the dashboard and the UCI data source |
 | [C4 L2: Containers](docs/architecture/c4_container.md) | Web dashboard, backend API, ingestion job, training pipeline, SQLite DB, model store |
-| [Sequence diagrams SD-01…05](docs/architecture/sequence_diagrams.md) | Ingest/train, history, what-if, compare, replay + alerts |
+| [Sequence diagrams SD-01…SD-05](docs/architecture/sequence_diagrams.md) | Ingest/train, history, what-if, compare, replay + alerts across the containers |
+| [Class diagram: data ingestion](uml/class/class_ingestion.svg) | Classes that download, validate and store the dataset |
+| [Class diagram: prediction](uml/class/class_prediction.svg) | Classes of the prediction service |
+| [DFD Level 0](uml/data%20flow%20diagrams/dfd_level0.svg) | The system as one process with its external entities and data flows |
+| [DFD Level 1](uml/data%20flow%20diagrams/dfd_level1.svg) | Main processes 1.0–8.0 and data stores D1–D4 |
 | [ERD](docs/architecture/data_model.md) | measurements, predictions, model_runs, replay_sessions, alerts |
 | [Dataset analysis](docs/dataset/dataset_analysis.md) | Data quality, target distribution, daily profile, baselines |
 
-Later diagrams (data flow, component, class, activity, state, deployment) are planned in the incremental plan.
+Activity, state, component and deployment diagrams are planned in the incremental development plan.
 
 ## 4. Repository structure
 
 | Folder | Contents |
 |---|---|
-| `docs/` | Requirements, architecture, plan, traceability, AI log; `docs/architecture/` (one page per diagram), `docs/dataset/` |
-| `uml/` | Editable Mermaid sources and `rendered/` PNGs |
-| `src/` | Application code (`backend/`, `ml/`, `frontend/`), built from v0.2.0 on |
-| `tests/` | `unit/`, `component/`, `integration/`, `system/`, `ml/` |
-| `data/` | Download instructions and a 432-row sample (full dataset not committed) |
+| `docs/` | Project description, requirements, incremental plan, architecture, traceability matrix, ML pipeline; `architecture/` (one page per diagram) and `dataset/` |
+| `uml/` | Editable diagram sources (`c4/`, `sequence/`, `data/`, `class/`, `charts/` as `.mmd`), diagrams in `use case/`, `data flow diagrams/` and `class/`, and rendered images in `rendered/` |
+| `src/` | Application source, produced through the coding agent from v0.2.0 on (empty so far) |
+| `tests/` | Unit, component, integration and system tests (from v0.2.0 on) |
+| `data/` | Download instructions ([data/README.md](data/README.md)) and a 432-row sample; the full dataset is not committed |
 | `prompts/` | One Markdown record per coding-agent task |
-| `config/` | Example environment settings |
+| `config/`, `models/` | Configuration files and saved model artifacts (from later versions) |
 
 ## 5. Incremental development
 
-| Tag | Capability | Status |
+| Version | Capability | Status |
 |---|---|---|
-| `v0.1.0-design` | Design baseline: requirements, use cases, C4 L1/L2, sequence diagrams, ERD, dataset analysis | Oral Exam 1 |
-| `v0.1.0` | Project setup: folder layout, dependencies, config, environment check | Oral Exam 1 |
-| `v0.2.0` | Data ingestion job | planned |
-| `v0.3.0` | Measurements API | planned |
-| `v0.4.0` | History dashboard | planned |
-| `v0.5.0` | ML training pipeline | planned |
-| `v0.6.0` | Prediction API | planned |
-| `v0.7.0` | Actual vs predicted comparison | planned |
-| `v0.8.0` | What-if and simulated live replay | planned |
-| `v0.9.0` | Alerts and reporting | planned |
-| `v1.0.0` | Final integrated release | planned |
+| `v0.1.0-design` | Design baseline: requirements, use cases, C4 L1/L2, sequence, class, DFD and ERD diagrams, dataset analysis | Merged on `main`, tag pending |
+| `v0.1.0` | Project setup: folder layout, dependencies, config, environment check | Planned |
+| `v0.2.0` | Data ingestion job | Planned |
+| `v0.3.0` | Measurements API | Planned |
+| `v0.4.0` | History dashboard | Planned |
+| `v0.5.0` | ML training pipeline | Planned |
+| `v0.6.0` | Prediction API | Planned |
+| `v0.7.0` | Actual vs predicted comparison | Planned |
+| `v0.8.0` | What-if and simulated live replay | Planned |
+| `v0.9.0` | Alerts and reporting | Planned |
+| `v1.0.0` | Final integrated release | Planned |
 
-Each capability has a `-design` tag before its working tag. Full plan: (https://github.com/aaminhimo/group14-project/blob/main/docs/incremental_development_plan%20(2).md)
+Each working version has a `-design` checkpoint before it. Full plan: [incremental development plan](docs/incremental_development_plan%20%282%29.md).
 
 ## 6. Contributions
 
-Commit counts from `git shortlog -sn --all --no-merges` (updated before each oral exam; count alone does not measure contribution quality).
+Commit counts from `git shortlog -sn --all --no-merges` on 16 Dec 2026, all of each member's Git identities combined. The count alone does not measure contribution quality.
 
-| Member | Commits | Main contributions |
-|---|---|---|
-| Mohammad Wadi |26| |
-| Kareem Qasmiya |20| |
-| Mohammad Harbieh |2| |
-| Amin Himo |8| |
-
----
-
-### Run (from v0.1.0)
-
-```bash
-python -m venv .venv && .venv\Scripts\activate      # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-python scripts/check_env.py
-```
-
-Download the dataset from the link in section 2 and place `energydata_complete.csv` in `data/raw/`. The automatic download and the web app come in v0.2.0 and later.
+| Member | Main responsibility | Commits | Main contributions (pull requests) |
+|---|---|---|---|
+| Mohammad Wadi | Data layer: ingestion, database, data API, ERD/DFD, data tests | 28 | C4 context/container, sequence diagrams and ERD (#5); ML pipeline and dataset analysis (#11); use case diagram and DFD L0/L1 (#12, #16); prediction class diagram (#16); data sample (#15); prompt records (#14); main reset (#4) |
+| Kareem Qasmiya | Frontend dashboard, use case descriptions, UI/system tests | 22 | Requirements and traceability matrix (#10); data ingestion class diagram (#17); requirements prompt record (#18); first design baseline, later reset (#3) |
+| Mohammad Harbieh | ML pipeline and prediction service, model tests | 1 | Incremental development plan (#13) |
+| Amin Himo | Architecture/UML, documentation, traceability, repo admin | 8 | Project description (#6); architecture overview and diagram pages (#7); repository administration |
