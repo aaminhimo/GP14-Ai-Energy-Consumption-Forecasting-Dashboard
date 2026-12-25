@@ -82,3 +82,23 @@ Commit counts from `git shortlog -sn --all --no-merges` on 16 Dec 2026, all of e
 | Kareem Qasmiya | Frontend dashboard, use case descriptions, UI/system tests | 22 | Requirements and traceability matrix (#10); data ingestion class diagram (#17); requirements prompt record (#18); first design baseline, later reset (#3) |
 | Mohammad Harbieh | ML pipeline and prediction service, model tests | 1 | Incremental development plan (#13) |
 | Amin Himo | Architecture/UML, documentation, traceability, repo admin | 8 | Project description (#6); architecture overview and diagram pages (#7); repository administration |
+
+## Run the project
+
+Needs Python 3.11 or newer.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Download the [UCI dataset](https://archive.ics.uci.edu/dataset/374/appliances+energy+prediction) and put `energydata_complete.csv` in `data/raw/`. Then:
+
+```bash
+python scripts/check_env.py
+pytest
+uvicorn src.backend.app.main:app --reload
+```
+
+Open http://localhost:8000/api/health.
