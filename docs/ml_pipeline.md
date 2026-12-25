@@ -1,53 +1,193 @@
+
 # ML Pipeline
 
-> Version: v0.1.0-design (draft; finalised at v0.2.0-design) · Owner: Member B · Evidence: [dataset/dataset_analysis.md](dataset/dataset_analysis.md)
+> Version: v0.5.0 | Owner: Mohammad Harbieh | Evidence: [dataset/dataset_analysis.md](dataset/dataset_analysis.md)
 
-The model is a **component** of the system (the ML Training Pipeline container plus the Model Artifact Store), not a notebook.
+The ML model is a component of the software system, consisting of the ML Training Pipeline and the Model Artifact Store.
 
 ## 1. Dataset source and licence
-UCI Appliances Energy Prediction (id 374), CC BY 4.0, accessed 2026-11-11, 19,735 rows × 29 columns. Download: `python data/download_data.py`.
+
+- Dataset: UCI Appliances Energy Prediction (ID 374).
+- Licence: CC BY 4.0.
+- Accessed: 2026-11-11.
+- Original dataset: 19,735 rows and 29 columns.
+- Source: measurement records stored in the project database.
 
 ## 2. Target variable
-`Appliances`: energy used by household appliances in each 10-minute interval, in **Wh** (range 10–1080, median 60, mean 97.7).
 
-## 3. Preprocessing pipeline (in order)
-1. Parse `date` to a timestamp and sort ascending.
-2. Validate: 29 columns, no nulls, unique timestamps (the dataset has 0 nulls and 0 duplicates; anything else is rejected at ingestion).
-3. Drop `rv1`, `rv2` (identical random noise).
-4. Derive time features: `hour`, `weekday`, `is_weekend`, plus cyclic `hour_sin`/`hour_cos`.
-5. *(Next-step mode only)* derive lag features: `Appliances` at t−1, t−2, t−3 and a 6-step (1 h) rolling mean computed from past values only. Drop the first 6 rows, which have no history.
-6. Optional: train on `log1p(Appliances)` to tame spikes; predictions are converted back with `expm1`.
-7. Scale features only for models that need it (linear regression), inside a scikit-learn `Pipeline` so that the scaler is fitted on training data only.
+The target variable is `appliances_wh`, representing the energy consumed by household appliances during a 10-minute interval, measured in watt-hours (Wh).
 
-## 4. Train / validation / test strategy
-Chronological, never shuffled:
+## 3. Preprocessing pipeline
 
-| Split | Share | Period |
-|---|---|---|
-| Train | 70% | 2016-01-11 17:00 → 2016-04-16 15:10 |
-| Validation | 15% | 2016-04-16 15:20 → 2016-05-07 04:30 |
-| Test | 15% | 2016-05-07 04:40 → 2016-05-27 18:00 |
+1. Parse timestamps and sort measurements chronologically.
+2. Validate measurements during data ingestion.
+3. Exclude the random variables `rv1` and `rv2`.
+4. Generate hour, weekday, weekend and cyclic time features.
+5. For next-step prediction, generate three lag features and a six-step rolling mean using previous measurements.
+6. Remove the initial six rows when lag history is unavailable.
+7. Apply model-specific preprocessing within scikit-learn pipelines fitted on training data.
 
-Model selection and tuning use validation only. The test set is scored **once** for the final report.
+Feature engineering is provided by `src/ml/features.py`.
 
-## 5. Models and evaluation metrics
+The next-step model uses current-interval sensor conditions and previous appliance readings. Its predictions are therefore conditional on known sensor conditions.
 
-| Mode | Inputs | Candidates | Must beat |
+## 4. Train, validation and test strategy
+
+The dataset is split chronologically without shuffling.
+
+| Split | Share | Start | End |
 |---|---|---|---|
-| What-if (conditions) | conditions + time features | LinearRegression, RandomForest, GradientBoosting | mean baseline (test MAE 52.8) |
-| Next-step forecast | conditions + time + lag features | same | persistence (test MAE 26.7, RMSE 66.8, R² 0.46) |
+| Training | 70% | 2016-01-11 17:00 | 2016-04-16 15:10 |
+| Validation | 15% | 2016-04-16 15:20 | 2016-05-07 04:30 |
+| Testing | 15% | 2016-05-07 04:40 | 2016-05-27 18:00 |
 
-Metrics: **MAE** (typical error in Wh), **RMSE** (penalises spikes), **R²** (share of variance explained). Appliance energy is noisy and spiky, so modest R² is expected and will be reported honestly.
+| Mode | Training | Validation | Testing |
+|---|---:|---:|---:|
+| What-if | 13814 | 2960 | 2961 |
+| Next-step | 13808 | 2960 | 2961 |
 
-## 6. How predictions reach the software
-- Training saves `models/energy_model.joblib` (a dict with the fitted pipelines for both modes, the feature lists and the version string) and `models/metrics.json`, and inserts a row in `model_runs`.
-- The Backend API loads the artifact **once at startup** (`src/ml/model_store.py`), exposes it via `POST /api/predict` (what-if) and internally in compare and replay, and stores every prediction in `predictions`.
-- If the artifact is missing, prediction endpoints return 503 while the history endpoints keep working.
+Model selection is based on validation MAE.
 
-## Block diagram (for the oral exam)
+The initial training run failed the baseline acceptance checks. Additional regression candidates were introduced and selected using validation results. The test dataset was subsequently evaluated again, so the final assessment is not a completely independent first-time test.
 
-```
-conditions + time (+ recent readings) ──► preprocessing ──► trained model ──► predicted Wh
-                                                                    │
-                       Backend API (/predict, /compare, /replay) ◄──┘──► Web Dashboard (next to actual values)
-```
+## 5. Models and baselines
+
+### Initial model candidates
+
+- Linear Regression
+- Random Forest
+- Gradient Boosting
+
+### Additional model candidates
+
+- Median-based histogram gradient boosting.
+- Median-based regression with selected feature subsets.
+- Persistence-blended regression for next-step predictions.
+
+### Baselines
+
+- What-if: mean appliance consumption calculated from training data.
+- Next-step: persistence using the previous appliance consumption reading.
+
+### Evaluation metrics
+
+- MAE: Mean Absolute Error in Wh.
+- RMSE: Root Mean Squared Error in Wh.
+- R2: Coefficient of determination.
+
+The acceptance criterion is a lower test MAE than the corresponding baseline.
+
+## 6. Training results
+
+Training date: 2026-12-25.
+
+Source records: 19,735.
+
+Model version: `v0.5.0-20261225T141313-902241a8`.
+
+### Initial training results
+
+| Mode | Model MAE (Wh) | Baseline MAE (Wh) | Result |
+|---|---:|---:|---|
+| What-if | 89.224 | 52.829 | Failed |
+| Next-step | 28.822 | 26.738 | Failed |
+
+### Improved training results
+
+| Metric | What-if | Next-step |
+|---|---:|---:|
+| Selected model | median_boost_time | median_boost_all |
+| Validation MAE | 36.455 | 22.859 |
+| Test MAE | 37.508 | 23.040 |
+| Test RMSE | 91.250 | 59.921 |
+| Test R2 | -0.008 | 0.565 |
+| Baseline test MAE | 52.829 | 26.738 |
+| MAE improvement | 29.0% | 13.8% |
+| Acceptance | Passed | Passed |
+
+Both models satisfy the MAE acceptance criterion.
+
+### Limitations
+
+The selected what-if model uses time features only. Consequently, changing environmental sensor values alone will not change its predictions. Its suitability for interactive environmental what-if scenarios requires further evaluation.
+
+The what-if model also has a slightly negative test R2, indicating limited performance in explaining variations in energy consumption.
+
+The next-step model achieves better MAE, RMSE and R2 than its persistence baseline.
+
+## 7. MLflow experiment tracking
+
+MLflow records training experiments, model parameters and evaluation metrics.
+
+Experiment name: `gp14-energy-training`.
+
+The local tracking database is `mlflow.db`.
+
+Launch the MLflow interface using:
+
+    mlflow ui --backend-store-uri sqlite:///mlflow.db
+
+Open `http://127.0.0.1:5000` in a browser.
+
+## 8. Model artifacts and database storage
+
+The training pipeline generates:
+
+- `models/energy_model.joblib`: Trained models, feature names and model version information.
+- `models/metrics.json`: Evaluation metrics and acceptance results.
+- Versioned training artifacts under `models/runs/`.
+- Model run records in the `model_runs` database table.
+
+Generated model artifacts and local MLflow files are excluded from Git tracking.
+
+## 9. Running the training pipeline
+
+Install project dependencies:
+
+    python -m pip install -r requirements.txt
+
+Load measurements into the database:
+
+    python -m src.backend.ingest.loader
+
+Evaluate candidates using validation data only:
+
+    python -m src.ml.train --validation-only
+
+Run full model training:
+
+    python -m src.ml.train
+
+Run project tests:
+
+    python -m pytest
+
+Verification results: 34 tests passed, with zero failures and one dependency deprecation warning.
+
+## 10. Prediction service integration (v0.6.0)
+
+The next development increment will integrate the trained models with the backend prediction service.
+
+Planned functionality:
+
+- Load trained model artifacts at application startup.
+- Expose what-if predictions through POST /api/predict.
+- Support comparison and replay functionality.
+- Store predictions with their associated model run information.
+- Return HTTP 503 when required model artifacts are unavailable.
+
+## 11. System data flow
+
+    Dataset
+      |
+    Database
+      |
+    Feature Engineering
+      |
+    Model Training and Evaluation
+      |
+    MLflow and Model Artifact Store
+      |
+    Prediction API (v0.6.0)
+      |
+    Dashboard
