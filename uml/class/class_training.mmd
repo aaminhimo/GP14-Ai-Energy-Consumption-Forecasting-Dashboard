@@ -1,0 +1,53 @@
+classDiagram
+    class TrainingEntry {
+        <<module>>
+        +prepare_features(frame, mode, condition_timing)
+        +train_all(engine, root, condition_timing)
+        +main()
+    }
+    class TrainingMethods {
+        <<module>>
+        +chronological_split(X, y, total_rows) Split
+        +candidates()
+        +baseline_predictions(mode, split)
+        +train_mode(mode, split)
+    }
+    class Split {
+        +X_train
+        +y_train
+        +X_val
+        +y_val
+        +X_test
+        +y_test
+    }
+    class FeatureModule {
+        <<existing module>>
+        +load_measurements(engine)
+        +build_features(frame, mode)
+    }
+    class Pipeline {
+        <<scikit-learn>>
+        +fit(X, y)
+        +predict(X)
+    }
+    class ExperimentTracker {
+        +candidate(mode, algorithm, model, validation)
+        +final(mode, report, artifact_path, metrics_path)
+    }
+    class ModelRun {
+        +id
+        +version
+        +algorithm
+        +trained_at
+        +val_mae
+        +test_mae
+        +test_rmse
+        +test_r2
+        +artifact_path
+    }
+    TrainingEntry ..> FeatureModule : reuses
+    TrainingEntry ..> TrainingMethods : trains
+    TrainingMethods ..> Split : creates
+    TrainingMethods ..> Pipeline : fits and predicts
+    TrainingEntry ..> ExperimentTracker : logs
+    TrainingEntry ..> ModelRun : records two modes
