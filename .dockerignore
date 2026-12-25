@@ -1,0 +1,14 @@
+.git
+.venv
+venv
+**/__pycache__
+.pytest_cache
+node_modules
+.env
+data/raw
+data/*.db
+models/*.joblib
+models/metrics.json
+mlruns
+mlartifacts
+mlflow.db

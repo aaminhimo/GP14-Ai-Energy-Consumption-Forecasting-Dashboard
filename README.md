@@ -102,3 +102,11 @@ uvicorn src.backend.app.main:app --reload
 ```
 
 Open http://localhost:8000/api/health.
+
+## Run with Docker
+
+    docker compose up --build
+
+Then open http://localhost:8000/api/health. To load the dataset:
+
+    docker compose run --rm app python -m src.backend.ingest.loader
