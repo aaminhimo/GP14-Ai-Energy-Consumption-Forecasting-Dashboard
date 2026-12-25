@@ -14,7 +14,7 @@
 | Mohammad Wadi | 20230719 |
 | Kareem Qasmiya | 20230035 |
 | Mohammad Harbieh | 20230440 |
-| Amin Himo | 202301238 |
+| Amin Himo | 20231238 |
 
 ## 2. Project overview
 
@@ -48,7 +48,7 @@ Activity, state, component and deployment diagrams are planned in the incrementa
 |---|---|
 | `docs/` | Project description, requirements, incremental plan, architecture, traceability matrix, ML pipeline; `architecture/` (one page per diagram) and `dataset/` |
 | `uml/` | Editable diagram sources (`c4/`, `sequence/`, `data/`, `class/`, `charts/` as `.mmd`), diagrams in `use case/`, `data flow diagrams/` and `class/`, and rendered images in `rendered/` |
-| `src/` | Application source, produced through the coding agent from v0.2.0 on (empty so far) |
+| `src/` | Application source, produced through the coding agent from v0.2.0 on (setup and ingestion so far) |
 | `tests/` | Unit, component, integration and system tests (from v0.2.0 on) |
 | `data/` | Download instructions ([data/README.md](data/README.md)) and a 432-row sample; the full dataset is not committed |
 | `prompts/` | One Markdown record per coding-agent task |
@@ -58,9 +58,9 @@ Activity, state, component and deployment diagrams are planned in the incrementa
 
 | Version | Capability | Status |
 |---|---|---|
-| `v0.1.0-design` | Design baseline: requirements, use cases, C4 L1/L2, sequence, class, DFD and ERD diagrams, dataset analysis | Merged on `main`, tag pending |
-| `v0.1.0` | Project setup: folder layout, dependencies, config, environment check | Planned |
-| `v0.2.0` | Data ingestion job | Planned |
+| `v0.1.0-design` | Design baseline: requirements, use cases, C4 L1/L2, sequence, class, DFD and ERD diagrams, dataset analysis | Tagged |
+| `v0.1.0` | Project setup: folder layout, dependencies, config, environment check | Merged, tag pending |
+| `v0.2.0` | Data ingestion job | Merged, tag pending |
 | `v0.3.0` | Measurements API | Planned |
 | `v0.4.0` | History dashboard | Planned |
 | `v0.5.0` | ML training pipeline | Planned |
@@ -70,7 +70,7 @@ Activity, state, component and deployment diagrams are planned in the incrementa
 | `v0.9.0` | Alerts and reporting | Planned |
 | `v1.0.0` | Final integrated release | Planned |
 
-Each working version has a `-design` checkpoint before it. Full plan: [incremental development plan](docs/incremental_development_plan%20%282%29.md).
+Each working version has a `-design` checkpoint before it. Full plan: [incremental development plan](docs/incremental_development_plan.md).
 
 ## 6. Contributions
 
