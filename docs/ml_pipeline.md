@@ -1,4 +1,3 @@
-
 # ML Pipeline
 
 > Version: v0.5.0 | Owner: Mohammad Harbieh | Evidence: [dataset/dataset_analysis.md](dataset/dataset_analysis.md)
@@ -46,9 +45,9 @@ The dataset is split chronologically without shuffling.
 | What-if | 13814 | 2960 | 2961 |
 | Next-step | 13808 | 2960 | 2961 |
 
-Model selection is based on validation MAE.
+Model selection is based on validation MAE among candidates eligible for the mode. All what-if candidates must retain the environmental conditions so that the model can support interactive scenarios.
 
-The initial training run failed the baseline acceptance checks. Additional regression candidates were introduced and selected using validation results. The test dataset was subsequently evaluated again, so the final assessment is not a completely independent first-time test.
+The initial training run failed the baseline acceptance checks. Additional regression candidates were introduced and selected using validation results. The second run passed both MAE checks, but a teammate review found that the selected time-only what-if model did not respond to environmental changes. The restricted what-if candidates were removed for functional reasons, and the remaining candidates were compared using validation MAE before the third full evaluation. All three full evaluations reused the same chronological test set, so the final assessment is not a completely independent first-time test.
 
 ## 5. Models and baselines
 
@@ -60,9 +59,11 @@ The initial training run failed the baseline acceptance checks. Additional regre
 
 ### Additional model candidates
 
-- Median-based histogram gradient boosting.
-- Median-based regression with selected feature subsets.
+- Median-based histogram gradient boosting with all features, eligible in both modes.
+- Median-based regression with selected feature subsets, eligible in next-step mode only.
 - Persistence-blended regression for next-step predictions.
+
+The earlier time-only and time-and-lights what-if candidates are no longer eligible.
 
 ### Baselines
 
@@ -77,43 +78,59 @@ The initial training run failed the baseline acceptance checks. Additional regre
 
 The acceptance criterion is a lower test MAE than the corresponding baseline.
 
-## 6. Training results
+## 6. Training results and review correction
 
-Training date: 2026-12-25.
+Latest training date: 2026-12-26.
 
 Source records: 19,735.
 
-Model version: `v0.5.0-20261225T141313-902241a8`.
+Model version: `v0.5.0-20261226T131945-002ee5a5`.
 
-### Initial training results
+### Initial training results (2026-12-25)
 
 | Mode | Model MAE (Wh) | Baseline MAE (Wh) | Result |
 |---|---:|---:|---|
 | What-if | 89.224 | 52.829 | Failed |
 | Next-step | 28.822 | 26.738 | Failed |
 
-### Improved training results
+### First improvement (2026-12-25)
+
+Run `v0.5.0-20261225T141313-902241a8` selected `median_boost_time` for what-if (test MAE 37.508 Wh) and `median_boost_all` for next-step (test MAE 23.040 Wh). Both beat their MAE baselines. Kareem independently reproduced the 34 passing tests and evaluation scores but found that the time-only model ignored changes in temperature, humidity and lighting, preventing interactive what-if scenarios from working correctly.
+
+### Corrected training results (2026-12-26)
+
+The restricted what-if candidates were removed. Full-input `median_boost_all` was selected using validation MAE in both modes. The next-step model and its configuration are unchanged.
 
 | Metric | What-if | Next-step |
 |---|---:|---:|
-| Selected model | median_boost_time | median_boost_all |
-| Validation MAE | 36.455 | 22.859 |
-| Test MAE | 37.508 | 23.040 |
-| Test RMSE | 91.250 | 59.921 |
-| Test R2 | -0.008 | 0.565 |
-| Baseline test MAE | 52.829 | 26.738 |
-| MAE improvement | 29.0% | 13.8% |
+| Selected model | median_boost_all | median_boost_all |
+| Validation MAE (Wh) | 36.665 | 22.859 |
+| Test MAE (Wh) | 50.322 | 23.040 |
+| Test RMSE (Wh) | 86.293 | 59.921 |
+| Test R2 | 0.098 | 0.565 |
+| Baseline test MAE (Wh) | 52.829 | 26.738 |
+| Baseline test RMSE (Wh) | 90.892 | 66.837 |
+| Baseline test R2 | -0.0004 | 0.459 |
+| MAE improvement vs baseline | 4.7% | 13.8% |
 | Acceptance | Passed | Passed |
 
-Both models satisfy the MAE acceptance criterion.
+Both selected models satisfy the MAE acceptance criterion. The corrected what-if model has a higher MAE than the previous time-only model, but retains environmental inputs and still beats its mean baseline.
+
+### Environmental sensitivity verification
+
+The latest saved what-if model was checked on the 2,960 validation rows. For each input independently, the prediction at the input's 10th validation percentile was compared with the prediction at its 90th validation percentile, with time and all other inputs held fixed. A difference greater than 0.000001 Wh was counted as a changed prediction.
+
+| Input | Changed predictions | Share |
+|---|---:|---:|
+| Temperature (t1) | 2696 / 2960 | 91.1% |
+| Humidity (rh_1) | 2644 / 2960 | 89.3% |
+| Lighting (lights_wh) | 2639 / 2960 | 89.2% |
+
+Two additional regression tests check the permitted what-if candidates and environmental sensitivity on controlled synthetic data.
 
 ### Limitations
 
-The selected what-if model uses time features only. Consequently, changing environmental sensor values alone will not change its predictions. Its suitability for interactive environmental what-if scenarios requires further evaluation.
-
-The what-if model also has a slightly negative test R2, indicating limited performance in explaining variations in energy consumption.
-
-The next-step model achieves better MAE, RMSE and R2 than its persistence baseline.
+The model accepts all environmental inputs and responds to representative changes, but not every input change necessarily alters a prediction. Sensitivity does not establish a causal relationship. The what-if model's positive but modest test R2 of 0.098 indicates limited explanatory power; results are based on one historical dataset and a repeatedly evaluated test partition. The next-step model is a conditional prediction using current-interval conditions, not an unconditional forecast of unknown future sensor readings. Prediction API and interactive screen integration remain future increments.
 
 ## 7. MLflow experiment tracking
 
@@ -125,9 +142,9 @@ The local tracking database is `mlflow.db`.
 
 Launch the MLflow interface using:
 
-    mlflow ui --backend-store-uri sqlite:///mlflow.db
+    mlflow ui --backend-store-uri sqlite:///mlflow.db --workers 1
 
-Open `http://127.0.0.1:5000` in a browser.
+Open `http://127.0.0.1:5000` in a browser. In MLflow 3.19.0, select Model training rather than GenAI and open the experiment. The version tag distinguishes the latest corrected evaluation from the earlier runs.
 
 ## 8. Model artifacts and database storage
 
@@ -162,7 +179,9 @@ Run project tests:
 
     python -m pytest
 
-Verification results: 34 tests passed, with zero failures and one dependency deprecation warning.
+Verification results after the review correction: 36 tests passed, with zero failures and one existing dependency deprecation warning (including two new regression tests).
+
+Developer verification is complete; teammate re-review is pending.
 
 ## 10. Prediction service integration (v0.6.0)
 

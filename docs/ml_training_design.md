@@ -18,8 +18,8 @@ The default next-step configuration uses current-interval sensor conditions, con
 
 - Sort once by timestamp; no random shuffle.
 - First 70% of original readings for training, through the 85% boundary for validation, remaining readings for final testing. On the full dataset these counts are 13,814 / 2,960 / 2,961 for what-if. Next-step omits the first six rows only from training (13,808 / 2,960 / 2,961) so both modes have the same evaluation dates.
-- Fit the candidate models on the training data only. The original candidates remain: linear regression (StandardScaler in a Pipeline), random forest and gradient boosting. The revised candidate set also contains median regression and feature-subset strategies, described below. Set random seed 42 for tree models and clip reported predictions to nonnegative Wh.
-- Select the candidate with the lowest validation MAE for each mode. Evaluate the selected model and corresponding baseline on the test set. Report actual MAE and RMSE in Wh and R² (unitless). The initial full evaluation failed the MAE acceptance checks. New candidates were compared on validation data only, followed by a repeat full evaluation. Because the test set had already been evaluated, this is not an independent first-time test.
+- Fit the candidate models on the training data only. The original candidates remain: linear regression (StandardScaler in a Pipeline), random forest and gradient boosting. The revised candidate set also contains full-input median regression and next-step feature-subset strategies, described below. All eligible what-if candidates retain all environmental conditions. Set random seed 42 for tree models and clip reported predictions to nonnegative Wh.
+- Select the candidate with the lowest validation MAE for each mode. Evaluate the selected model and corresponding baseline on the test set. Report actual MAE and RMSE in Wh and R² (unitless). The initial full evaluation failed the MAE acceptance checks. New candidates were compared on validation data only, followed by a repeat full evaluation. The subsequent review identified a functional issue with the time-only what-if model, so the two restricted what-if candidates were removed. The corrected candidates were again compared on validation data before a third full test evaluation. Because the same test set was evaluated repeatedly, the reported results are not an independent first-time test.
 - Acceptance: each selected model must have strictly lower test MAE than its baseline. If it does not, report failure, do not tag the version and agree on a corrective plan that avoids test-set tuning.
 
 ## Revised regression candidates
@@ -28,10 +28,10 @@ Appliance energy readings have spikes. The additional candidates use shallow his
 
 | Mode | Additional candidates |
 |---|---|
-| what_if | median_boost_all, median_boost_time_lights, median_boost_time |
+| what_if | median_boost_all |
 | next_step | median_boost_all, median_boost_lags, median_boost_lags_time_lights, persistence_blend_25, persistence_blend_50 |
 
-The feature-subset candidates use a ColumnTransformer inside their Pipeline. The input contract remains the full feature list even for a candidate that uses only a subset. The PersistenceBlendRegressor fits a learned model and combines its predictions with lag_1: (1 - weight) * lag_1 + weight * learned_prediction. The tested learned-model weights are 0.25 and 0.50.
+The feature-subset candidates are now limited to next-step mode and use a ColumnTransformer inside their Pipeline. The input contract remains the full feature list even for a next-step candidate that uses only a subset. The time-only and time-and-lights what-if candidates were removed following Kareem's review because they discarded environmental conditions. The PersistenceBlendRegressor fits a learned model and combines its predictions with lag_1: (1 - weight) * lag_1 + weight * learned_prediction. The tested learned-model weights are 0.25 and 0.50.
 
 TrainingMethods represents the functions in src/ml/training.py, and TrainingEntry represents src/ml/train.py. The new validation_only entry point calls validate_mode and fit_candidates without evaluating test metrics, saving new model files or recording MLflow runs. The full training path calls train_mode and saves results and artifacts.
 
@@ -39,12 +39,14 @@ TrainingMethods represents the functions in src/ml/training.py, and TrainingEntr
 
 | Mode | Selected candidate | Validation MAE (Wh) | Test MAE (Wh) | Baseline test MAE (Wh) |
 |---|---|---:|---:|---:|
-| what_if | median_boost_time | 36.455 | 37.508 | 52.829 |
+| what_if | median_boost_all | 36.665 | 50.322 | 52.829 |
 | next_step | median_boost_all | 22.859 | 23.040 | 26.738 |
 
-Both modes pass the test MAE acceptance criterion for the recorded run v0.5.0-20261225T141313-902241a8. See [ML pipeline](ml_pipeline.md) for the initial results, full metrics and evaluation limitations.
+Both modes pass the test MAE acceptance criterion for the recorded run v0.5.0-20261226T131945-002ee5a5. See [ML pipeline](ml_pipeline.md) for the initial results, full metrics and evaluation limitations.
 
-The selected what-if model uses only the five time features. It does not respond to changes in environmental conditions while the timestamp is fixed, and its test R2 is slightly negative (-0.008). Passing the MAE criterion alone does not validate environmental what-if functionality. The team must address this limitation before claiming that functionality is complete. The selected next-step model uses all features and retains the current-interval timing contract.
+Kareem independently reproduced the earlier 34 passing tests and evaluation scores, but found that the previous selected what-if model used only time features. Although that model had a lower test MAE of 37.508 Wh, it was unsuitable for interactive environmental scenarios. The corrected what-if model receives all 30 features and achieves a positive test R2 of 0.098. The next-step model retains all 34 features and the current-interval timing contract.
+
+The actual trained what-if artifact was checked on 2,960 validation rows by varying one input from its 10th to 90th validation percentile while keeping time and all other inputs fixed. Predictions changed on 2,696 rows for t1, 2,644 rows for rh_1 and 2,639 rows for lights_wh. These checks demonstrate sensitivity to representative inputs, not a guaranteed response to every change or a causal effect. The reuse of the test set and the modest what-if R2 remain limitations. Review of the correction is pending.
 
 ## Interfaces, artifacts and experiment tracking
 
@@ -61,5 +63,5 @@ The selected what-if model uses only the five time features. It does not respond
 1. Existing tests must pass before adding training.
 2. Check chronological split boundaries, aligned warmup rows, mean/persistence baselines, test-independent selection and nonnegative outputs.
 3. Check both modes on a small synthetic SQLite database, including a loadable joblib bundle and both model-run records.
-4. Check regression candidate feature selection, persistence blending and validation-only operation. Run on the full ingested dataset and confirm both baseline criteria. Inspect the recorded MLflow experiment runs. The local test suite reported 34 passed and one dependency warning.
+4. Check regression candidate feature selection, persistence blending and validation-only operation. Run on the full ingested dataset and confirm both baseline criteria. Inspect the recorded MLflow experiment runs. Two regression tests now check that restricted what-if candidates are excluded and that full-input median boosting responds to controlled synthetic changes in temperature, humidity and lighting. The revised local test suite reported 36 passed and one existing dependency warning. The actual trained artifact was also verified for environmental sensitivity as described above.
 5. Record measured results in docs/ml_pipeline.md, update the shared AI log and traceability matrix; reviewer records what they actually checked. Do not mark the full version complete until all acceptance checks pass.

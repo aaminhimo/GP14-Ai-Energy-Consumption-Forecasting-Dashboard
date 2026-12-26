@@ -22,4 +22,4 @@
 | FR-15 | UC-07 | v0.9.0 | `src/backend/app/api/alerts.py`, `services/alert_service.py` | `tests/integration/test_alerts_api.py` | Designed |
 | FR-16 | UC-07 | v0.9.0 | `src/backend/app/api/reports.py`, `services/report_service.py` | `tests/integration/test_reports_api.py` | Designed |
 | NFR-03 | SD-03 error paths | v0.6.0 | `api/predictions.py` | `tests/integration/test_predict_api.py` | Designed |
-| NFR-04 | [ML pipeline evaluation](ml_pipeline.md) | v0.5.0 | `src/ml/train.py`, `src/ml/training.py` | `tests/unit/test_training.py`, `tests/unit/test_robust_candidates.py`, `tests/integration/test_training_pipeline.py`, generated `models/metrics.json` | Passing (local repeated test evaluation: both MAE baselines beaten) |
+| NFR-04 | [ML pipeline evaluation](ml_pipeline.md) | v0.5.0 | `src/ml/train.py`, `src/ml/training.py` | `tests/unit/test_training.py`, `tests/unit/test_robust_candidates.py`, `tests/integration/test_training_pipeline.py`, generated `models/metrics.json` | Passing (repeated local evaluation; both MAE baselines beaten; environmental sensitivity verified; 36 tests passed) |
