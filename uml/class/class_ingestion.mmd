@@ -1,57 +1,76 @@
-%% Class diagram: data ingestion process (UC-01, FR-01, sequence SD-01)
-%% Planned code: src/backend/ingest/download.py, src/backend/ingest/loader.py, src/backend/app/models.py
+%% Class diagram: data ingestion (UC-01, FR-01, sequence SD-01)
+%% Code: src/backend/ingest/download.py, src/backend/ingest/loader.py, src/backend/app/models.py
 %% Edit this file in place and re-render the SVG next to it.
 classDiagram
   direction LR
 
   class IngestionJob {
     <<service>>
-    +string csvPath
+    +Path csv_path
+    +Engine engine
     +run() IngestionSummary
-    -insertNewRows(rows) int
+    -_insert_new_rows(records) int
   }
-
   class DatasetDownloader {
-    +string datasetUrl
-    +string rawDir
-    +download() string
+    +str dataset_url
+    +Path raw_dir
+    +download() Path
   }
-
   class CsvValidator {
-    +List~string~ expectedColumns
-    +List~string~ droppedColumns
-    +validate(dataframe) ValidationResult
+    +validate(frame) ValidationResult
   }
-
   class ValidationResult {
-    +bool isValid
-    +int rowCount
-    +List~string~ errors
+    <<dataclass>>
+    +bool is_valid
+    +int row_count
+    +list~str~ errors
+    +DataFrame data
   }
-
   class IngestionSummary {
-    +int rowsRead
-    +int rowsInserted
-    +int duplicatesSkipped
-    +datetime firstTimestamp
-    +datetime lastTimestamp
+    <<dataclass>>
+    +int rows_read
+    +int rows_inserted
+    +int duplicates_skipped
+    +datetime first_timestamp
+    +datetime last_timestamp
   }
-
+  class Base {
+    <<SQLAlchemy>>
+  }
   class Measurement {
     +int id
     +datetime timestamp
     +int appliances_wh
     +int lights_wh
-    +float t1 ... t9
-    +float rh_1 ... rh_9
+    +float t1
+    +float rh_1
+    +float t2
+    +float rh_2
+    +float t3
+    +float rh_3
+    +float t4
+    +float rh_4
+    +float t5
+    +float rh_5
+    +float t6
+    +float rh_6
+    +float t7
+    +float rh_7
+    +float t8
+    +float rh_8
+    +float t9
+    +float rh_9
     +float t_out
-    +float rh_out
     +float press_mm_hg
+    +float rh_out
     +float windspeed
+    +float visibility
+    +float tdewpoint
   }
 
+  Base <|-- Measurement
   IngestionJob "1" --> "1" DatasetDownloader : uses
   IngestionJob "1" --> "1" CsvValidator : uses
   CsvValidator "1" --> "1" ValidationResult : returns
-  IngestionJob "1" --> "0..*" Measurement : creates and stores
-  IngestionJob "1" --> "1" IngestionSummary : produces
+  IngestionJob "1" --> "0..*" Measurement : stores
+  IngestionJob "1" --> "1" IngestionSummary : returns

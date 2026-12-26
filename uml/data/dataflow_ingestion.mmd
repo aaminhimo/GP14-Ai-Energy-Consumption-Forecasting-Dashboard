@@ -1,0 +1,9 @@
+%% v0.2.0-design: ingestion data flow (FR-01)
+flowchart LR
+  UCI[UCI Repository] -->|zip| DL(Download)
+  DL -->|CSV| RAW[(data/raw)]
+  RAW --> VAL(Validate)
+  VAL -->|errors| USER[Data Scientist]
+  VAL -->|valid rows without rv1, rv2| LOAD(Insert new timestamps)
+  LOAD --> DB[(measurements)]
+  LOAD -->|summary| USER
