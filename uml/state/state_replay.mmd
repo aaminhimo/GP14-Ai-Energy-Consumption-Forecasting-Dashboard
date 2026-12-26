@@ -1,0 +1,9 @@
+%% Replay session states (FR-12, FR-13); status values match the ERD
+stateDiagram-v2
+  [*] --> running : POST /api/replay
+  running --> running : GET next (reading available)
+  running --> paused : PATCH status=paused
+  paused --> running : PATCH status=running
+  running --> finished : end of data or PATCH status=finished
+  paused --> finished : PATCH status=finished
+  finished --> [*]
