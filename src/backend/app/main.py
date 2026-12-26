@@ -1,6 +1,9 @@
 from fastapi import FastAPI
 
+from src.backend.app.api import measurements
+
 app = FastAPI(title="AI Energy Consumption Forecasting Dashboard")
+app.include_router(measurements.router)
 
 
 @app.get("/api/health")
