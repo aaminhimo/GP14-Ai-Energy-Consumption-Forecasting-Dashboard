@@ -233,3 +233,12 @@ node_modules/
 # OS
 .DS_Store
 Thumbs.db
+
+# Local training and MLflow artifacts
+/mlflow.db
+/mlflow.db-*
+/mlruns/
+/mlartifacts/
+/models/*.joblib
+/models/metrics.json
+/models/runs/
