@@ -117,12 +117,8 @@ def candidates(mode="what_if"):
     }
     # MAE-aligned estimators: limit sensitivity to spikes and irrelevant inputs.
     models["median_boost_all"] = median_model()
-    if mode == "what_if":
-        # Preserve the full input interface while restricting this candidate
-        # to stable time and lighting signals.
-        models["median_boost_time_lights"] = median_model(TIME_LIGHTS)
-        models["median_boost_time"] = median_model(TIME_LIGHTS[1:])
-    else:
+
+    if mode == "next_step":
         models["median_boost_lags"] = median_model(LAGS)
         models["median_boost_lags_time_lights"] = median_model(LAGS + TIME_LIGHTS)
         for weight in (0.25, 0.50):
@@ -131,6 +127,7 @@ def candidates(mode="what_if"):
                     median_model(LAGS + TIME_LIGHTS), weight=weight,
                 )),
             ])
+
     return models
 
 
