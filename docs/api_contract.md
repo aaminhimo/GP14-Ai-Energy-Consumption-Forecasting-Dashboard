@@ -1,6 +1,6 @@
 # Page layout and replay API
 
-Status: **proposed**, not yet agreed by Amin and Kareem.
+Status: **agreed** by Amin and wadi.
 
 ## Pages
 History, Comparison, What-if, Replay, Alerts, Reports, with one top navigation bar.
@@ -12,7 +12,7 @@ One `.html` and `.js` file per page, shared `style.css` and navigation (Kareem b
 |---|---|---|
 | `POST /api/replay` | `{"start_ts": "2016-05-01T00:00:00", "speed": 60, "threshold_wh": 400}` | `201 {"session_id": 1}` |
 | `GET /api/replay/{id}/next` | none | `200`, see below |
-| `PATCH /api/replay/{id}` | `{"status": "agreed by Amin and wadi"}` (or `running`, `finished` to stop) | `200` |
+| `PATCH /api/replay/{id}` | `{"status": "paused"}` (or `running`, `finished` to stop) | `200` |
 
 ```json
 {"finished": false,
