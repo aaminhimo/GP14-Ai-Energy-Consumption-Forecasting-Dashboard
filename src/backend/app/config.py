@@ -10,3 +10,4 @@ DATASET_URL = os.getenv(
     "DATASET_URL",
     "https://archive.ics.uci.edu/static/public/374/appliances+energy+prediction.zip",
 )
+ALERT_THRESHOLD_WH = float(os.getenv("ALERT_THRESHOLD_WH", "400"))

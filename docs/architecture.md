@@ -13,11 +13,11 @@ This page is the entry point to the architecture. Each diagram has its own page 
 | Sequence diagrams SD-01…SD-05 (container level) | [sequence_diagrams.md](architecture/sequence_diagrams.md) | `uml/sequence/*.mmd` | v0.1.0-design |
 | ERD / data model | [data_model.md](architecture/data_model.md) | `uml/data/erd.mmd` | v0.1.0-design |
 | Use case diagram | [usecase.svg](../uml/use%20case/usecase.svg) | `uml/use case/usecase.svg` | v0.1.0-design |
-| Component view (backend modules) | *planned* | `uml/c4/c4_component.mmd` | v0.3.0-design |
+| Component view (backend modules) | [c4_component.md](architecture/c4_component.md) | `uml/c4/c4_component.mmd` | Draft, update as modules are added |
 | Class diagram | *planned* | `uml/class/` | v0.6.0-design |
 | Activity diagram (comparison/report) | *planned* | | v0.7.0-design |
-| State diagram (replay session) | *planned* | | v0.8.0-design |
-| Deployment view | *planned* | | v0.9.0-design |
+| State diagram (replay session) | [whatif_replay_design.md](whatif_replay_design.md) | `uml/state/state_replay.mmd` | v0.8.0-design |
+| Deployment view | [deployment.md](architecture/deployment.md) | `uml/c4/c4_deployment.mmd` | Draft |
 
 ## System context
 
