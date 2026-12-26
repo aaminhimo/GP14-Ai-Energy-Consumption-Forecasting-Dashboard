@@ -1,0 +1,14 @@
+%% DFD level 0 (context)
+flowchart LR
+  UCI[UCI Repository]:::ext
+  EM[Energy Manager]:::ext
+  AD[Administrator]:::ext
+  SYS(("0<br/>Energy Forecasting<br/>Dashboard")):::proc
+  UCI -->|Appliances Energy CSV file| SYS
+  EM -->|date range, what-if inputs, replay controls,<br/>alert thresholds, report requests| SYS
+  SYS -->|charts, summaries, predictions, comparison metrics,<br/>live readings, alerts, report and CSV| EM
+  AD -->|ingest and training commands| SYS
+  SYS -->|ingestion report, model metrics| AD
+  classDef ext fill:#fff3cd,stroke:#8a6d3b,color:#000
+  classDef proc fill:#d6eaf8,stroke:#1f618d,color:#000
+  classDef store fill:#d5f5e3,stroke:#1e8449,color:#000
