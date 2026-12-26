@@ -1,6 +1,6 @@
 # Page layout and replay API
 
-Status: Status: **agreed verbally** by Amin, Kareem and Wadi.
+Status: **agreed verbally** by Amin, Kareem and Wadi.
 
 ## Pages
 History, Comparison, What-if, Replay, Alerts, Reports, with one top navigation bar.
