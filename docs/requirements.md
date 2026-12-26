@@ -14,6 +14,8 @@
 | UC-06 | Run simulated live replay | Building Manager | FR-12, FR-13 |
 | UC-07 | Review alerts and report | Building Manager | FR-14, FR-15, FR-16 |
 
+Full descriptions: [use_case_descriptions.md](use_case_descriptions.md).
+
 ## Functional requirements
 
 | ID | Requirement | Priority | Increment |
