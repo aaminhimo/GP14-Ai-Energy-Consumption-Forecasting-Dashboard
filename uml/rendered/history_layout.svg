@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1010" font-family="Arial, Helvetica, sans-serif"><rect width="1000" height="1010" fill="#fff"/>
+<rect x="10" y="10" width="980" height="990" fill="#fafafa" stroke="#666666"/>
+<rect x="10" y="10" width="980" height="50" fill="#e3e8ee" stroke="#666666"/>
+<rect x="30" y="18" width="115" height="34" fill="#2f5d8a" stroke="none"/>
+<text x="87.5" y="39.9" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">History</text>
+<rect x="155" y="18" width="115" height="34" fill="#e3e8ee" stroke="none"/>
+<text x="212.5" y="39.9" font-size="14" fill="#6b7480" text-anchor="middle" font-weight="normal">Comparison</text>
+<rect x="280" y="18" width="115" height="34" fill="#e3e8ee" stroke="none"/>
+<text x="337.5" y="39.9" font-size="14" fill="#6b7480" text-anchor="middle" font-weight="normal">What-if</text>
+<rect x="405" y="18" width="115" height="34" fill="#e3e8ee" stroke="none"/>
+<text x="462.5" y="39.9" font-size="14" fill="#6b7480" text-anchor="middle" font-weight="normal">Replay</text>
+<rect x="530" y="18" width="115" height="34" fill="#e3e8ee" stroke="none"/>
+<text x="587.5" y="39.9" font-size="14" fill="#6b7480" text-anchor="middle" font-weight="normal">Alerts</text>
+<rect x="655" y="18" width="115" height="34" fill="#e3e8ee" stroke="none"/>
+<text x="712.5" y="39.9" font-size="14" fill="#6b7480" text-anchor="middle" font-weight="normal">Reports</text>
+<rect x="30" y="72" width="400" height="24" fill="none" stroke="none"/>
+<text x="30" y="91.0" font-size="20" fill="#222222" text-anchor="start" font-weight="bold">Historical measurements</text>
+<rect x="30" y="108" width="150" height="24" fill="none" stroke="none"/>
+<text x="30" y="124.5" font-size="13" fill="#222222" text-anchor="start" font-weight="normal">Start date</text>
+<rect x="30" y="134" width="150" height="34" fill="#ffffff" stroke="#666666"/>
+<text x="105.0" y="155.9" font-size="14" fill="#222222" text-anchor="middle" font-weight="normal">2016-05-21</text>
+<rect x="200" y="108" width="150" height="24" fill="none" stroke="none"/>
+<text x="200" y="124.5" font-size="13" fill="#222222" text-anchor="start" font-weight="normal">End date</text>
+<rect x="200" y="134" width="150" height="34" fill="#ffffff" stroke="#666666"/>
+<text x="275.0" y="155.9" font-size="14" fill="#222222" text-anchor="middle" font-weight="normal">2016-05-27</text>
+<rect x="370" y="108" width="170" height="24" fill="none" stroke="none"/>
+<text x="370" y="124.5" font-size="13" fill="#222222" text-anchor="start" font-weight="normal">Indoor room</text>
+<rect x="370" y="134" width="170" height="34" fill="#ffffff" stroke="#666666"/>
+<text x="455.0" y="155.9" font-size="14" fill="#222222" text-anchor="middle" font-weight="normal">Kitchen  ▼</text>
+<rect x="560" y="108" width="250" height="24" fill="none" stroke="none"/>
+<text x="560" y="124.5" font-size="13" fill="#222222" text-anchor="start" font-weight="normal">Charts</text>
+<rect x="560" y="143" width="16" height="16" fill="#ffffff" stroke="#666666"/>
+<text x="568.0" y="155.2" font-size="12" fill="#222222" text-anchor="middle" font-weight="normal">✓</text>
+<rect x="580" y="139" width="80" height="24" fill="none" stroke="none"/>
+<text x="580" y="155.6" font-size="13" fill="#222222" text-anchor="start" font-weight="normal">Energy</text>
+<rect x="652" y="143" width="16" height="16" fill="#ffffff" stroke="#666666"/>
+<text x="660.0" y="155.2" font-size="12" fill="#222222" text-anchor="middle" font-weight="normal">✓</text>
+<rect x="672" y="139" width="115" height="24" fill="none" stroke="none"/>
+<text x="672" y="155.6" font-size="13" fill="#222222" text-anchor="start" font-weight="normal">Temperature</text>
+<rect x="780" y="143" width="16" height="16" fill="#ffffff" stroke="#666666"/>
+<text x="788.0" y="155.2" font-size="12" fill="#222222" text-anchor="middle" font-weight="normal">✓</text>
+<rect x="800" y="139" width="85" height="24" fill="none" stroke="none"/>
+<text x="800" y="155.6" font-size="13" fill="#222222" text-anchor="start" font-weight="normal">Humidity</text>
+<rect x="885" y="134" width="85" height="34" fill="#2f5d8a" stroke="#2f5d8a"/>
+<text x="927.5" y="155.9" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">Show</text>
+<rect x="30" y="182" width="940" height="32" fill="#fff7dd" stroke="#c9a93a"/>
+<text x="38" y="202.6" font-size="13" fill="#222222" text-anchor="start" font-weight="normal">Message line: loading, errors, downsampling</text>
+<rect x="30" y="228" width="940" height="175" fill="#ffffff" stroke="#666666"/>
+<rect x="45" y="234" width="400" height="24" fill="none" stroke="none"/>
+<text x="45" y="251.2" font-size="15" fill="#222222" text-anchor="start" font-weight="bold">Energy</text>
+<rect x="45" y="256" width="300" height="24" fill="none" stroke="none"/>
+<text x="45" y="272.2" font-size="12" fill="#555555" text-anchor="start" font-weight="normal">Wh per 10 minutes</text>
+<polyline points="640.0,246.0 664.0,246.0" fill="none" stroke="#2f5d8a" stroke-width="2"/>
+<rect x="670" y="234" width="130" height="24" fill="none" stroke="none"/>
+<text x="670" y="250.2" font-size="12" fill="#222222" text-anchor="start" font-weight="normal">Appliances</text>
+<polyline points="800.0,246.0 824.0,246.0" fill="none" stroke="#c8662b" stroke-width="2"/>
+<rect x="830" y="234" width="130" height="24" fill="none" stroke="none"/>
+<text x="830" y="250.2" font-size="12" fill="#222222" text-anchor="start" font-weight="normal">Lights</text>
+<polyline points="60.0,286.0 60.0,378.0 950.0,378.0" fill="none" stroke="#666666" stroke-width="2"/>
+<rect x="470" y="378" width="100" height="24" fill="none" stroke="none"/>
+<text x="470" y="394.2" font-size="12" fill="#555555" text-anchor="start" font-weight="normal">Time</text>
+<polyline points="60.0,361.0 104.5,359.0 149.0,361.0 193.5,333.0 238.0,355.0 282.5,357.0 327.0,298.0 371.5,343.0 416.0,359.0 460.5,361.0 505.0,328.0 549.5,353.0 594.0,291.0 638.5,339.0 683.0,358.0 727.5,360.0 772.0,323.0 816.5,355.0 861.0,303.0 905.5,348.0 950.0,361.0" fill="none" stroke="#2f5d8a" stroke-width="2"/>
+<polyline points="60.0,371.0 104.5,371.0 149.0,370.0 193.5,365.0 238.0,369.0 282.5,370.0 327.0,359.0 371.5,367.0 416.0,371.0 460.5,371.0 505.0,364.0 549.5,370.0 594.0,358.0 638.5,366.0 683.0,371.0 727.5,371.0 772.0,365.0 816.5,369.0 861.0,360.0 905.5,368.0 950.0,371.0" fill="none" stroke="#c8662b" stroke-width="2"/>
+<rect x="30" y="413" width="940" height="175" fill="#ffffff" stroke="#666666"/>
+<rect x="45" y="419" width="400" height="24" fill="none" stroke="none"/>
+<text x="45" y="436.2" font-size="15" fill="#222222" text-anchor="start" font-weight="bold">Temperature</text>
+<rect x="45" y="441" width="300" height="24" fill="none" stroke="none"/>
+<text x="45" y="457.2" font-size="12" fill="#555555" text-anchor="start" font-weight="normal">°C</text>
+<polyline points="640.0,431.0 664.0,431.0" fill="none" stroke="#2f5d8a" stroke-width="2"/>
+<rect x="670" y="419" width="130" height="24" fill="none" stroke="none"/>
+<text x="670" y="435.2" font-size="12" fill="#222222" text-anchor="start" font-weight="normal">Kitchen</text>
+<polyline points="800.0,431.0 824.0,431.0" fill="none" stroke="#c8662b" stroke-width="2"/>
+<rect x="830" y="419" width="130" height="24" fill="none" stroke="none"/>
+<text x="830" y="435.2" font-size="12" fill="#222222" text-anchor="start" font-weight="normal">Outdoor</text>
+<polyline points="60.0,471.0 60.0,563.0 950.0,563.0" fill="none" stroke="#666666" stroke-width="2"/>
+<rect x="470" y="563" width="100" height="24" fill="none" stroke="none"/>
+<text x="470" y="579.2" font-size="12" fill="#555555" text-anchor="start" font-weight="normal">Time</text>
+<polyline points="60.0,498.0 104.5,500.0 149.0,498.0 193.5,494.0 238.0,490.0 282.5,492.0 327.0,496.0 371.5,498.0 416.0,496.0 460.5,491.0 505.0,488.0 549.5,490.0 594.0,494.0 638.5,496.0 683.0,494.0 727.5,489.0 772.0,486.0 816.5,488.0 861.0,492.0 905.5,494.0 950.0,492.0" fill="none" stroke="#2f5d8a" stroke-width="2"/>
+<polyline points="60.0,538.0 104.5,544.0 149.0,540.0 193.5,520.0 238.0,508.0 282.5,516.0 327.0,532.0 371.5,540.0 416.0,536.0 460.5,516.0 505.0,504.0 549.5,514.0 594.0,530.0 638.5,538.0 683.0,534.0 727.5,513.0 772.0,500.0 816.5,510.0 861.0,528.0 905.5,536.0 950.0,533.0" fill="none" stroke="#c8662b" stroke-width="2"/>
+<rect x="30" y="598" width="940" height="175" fill="#ffffff" stroke="#666666"/>
+<rect x="45" y="604" width="400" height="24" fill="none" stroke="none"/>
+<text x="45" y="621.2" font-size="15" fill="#222222" text-anchor="start" font-weight="bold">Humidity</text>
+<rect x="45" y="626" width="300" height="24" fill="none" stroke="none"/>
+<text x="45" y="642.2" font-size="12" fill="#555555" text-anchor="start" font-weight="normal">%</text>
+<polyline points="640.0,616.0 664.0,616.0" fill="none" stroke="#2f5d8a" stroke-width="2"/>
+<rect x="670" y="604" width="130" height="24" fill="none" stroke="none"/>
+<text x="670" y="620.2" font-size="12" fill="#222222" text-anchor="start" font-weight="normal">Kitchen</text>
+<polyline points="800.0,616.0 824.0,616.0" fill="none" stroke="#c8662b" stroke-width="2"/>
+<rect x="830" y="604" width="130" height="24" fill="none" stroke="none"/>
+<text x="830" y="620.2" font-size="12" fill="#222222" text-anchor="start" font-weight="normal">Outdoor</text>
+<polyline points="60.0,656.0 60.0,748.0 950.0,748.0" fill="none" stroke="#666666" stroke-width="2"/>
+<rect x="470" y="748" width="100" height="24" fill="none" stroke="none"/>
+<text x="470" y="764.2" font-size="12" fill="#555555" text-anchor="start" font-weight="normal">Time</text>
+<polyline points="60.0,713.0 104.5,711.0 149.0,712.0 193.5,715.0 238.0,717.0 282.5,715.0 327.0,712.0 371.5,710.0 416.0,712.0 460.5,715.0 505.0,718.0 549.5,716.0 594.0,713.0 638.5,711.0 683.0,713.0 727.5,716.0 772.0,718.0 816.5,715.0 861.0,712.0 905.5,710.0 950.0,711.0" fill="none" stroke="#2f5d8a" stroke-width="2"/>
+<polyline points="60.0,671.0 104.5,665.0 149.0,669.0 193.5,691.0 238.0,703.0 282.5,693.0 327.0,675.0 371.5,667.0 416.0,671.0 460.5,695.0 505.0,707.0 549.5,697.0 594.0,677.0 638.5,669.0 683.0,673.0 727.5,697.0 772.0,709.0 816.5,699.0 861.0,679.0 905.5,671.0 950.0,673.0" fill="none" stroke="#c8662b" stroke-width="2"/>
+<rect x="30" y="785" width="400" height="24" fill="none" stroke="none"/>
+<text x="30" y="802.2" font-size="15" fill="#222222" text-anchor="start" font-weight="bold">Summary</text>
+<rect x="30" y="812" width="380" height="26" fill="#e3e8ee" stroke="#666666"/>
+<text x="220.0" y="829.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="bold">Variable</text>
+<rect x="410" y="812" width="140" height="26" fill="#e3e8ee" stroke="#666666"/>
+<text x="480.0" y="829.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="bold">Min</text>
+<rect x="550" y="812" width="140" height="26" fill="#e3e8ee" stroke="#666666"/>
+<text x="620.0" y="829.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="bold">Mean</text>
+<rect x="690" y="812" width="140" height="26" fill="#e3e8ee" stroke="#666666"/>
+<text x="760.0" y="829.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="bold">Max</text>
+<rect x="830" y="812" width="140" height="26" fill="#e3e8ee" stroke="#666666"/>
+<text x="900.0" y="829.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="bold">Unit</text>
+<rect x="30" y="838" width="380" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="220.0" y="855.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">Appliances</text>
+<rect x="410" y="838" width="140" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="480.0" y="855.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">…</text>
+<rect x="550" y="838" width="140" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="620.0" y="855.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">…</text>
+<rect x="690" y="838" width="140" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="760.0" y="855.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">…</text>
+<rect x="830" y="838" width="140" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="900.0" y="855.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">Wh</text>
+<rect x="30" y="864" width="380" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="220.0" y="881.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">Lights</text>
+<rect x="410" y="864" width="140" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="480.0" y="881.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">…</text>
+<rect x="550" y="864" width="140" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="620.0" y="881.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">…</text>
+<rect x="690" y="864" width="140" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="760.0" y="881.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">…</text>
+<rect x="830" y="864" width="140" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="900.0" y="881.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">Wh</text>
+<rect x="30" y="890" width="380" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="220.0" y="907.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">Kitchen temperature</text>
+<rect x="410" y="890" width="140" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="480.0" y="907.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">…</text>
+<rect x="550" y="890" width="140" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="620.0" y="907.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">…</text>
+<rect x="690" y="890" width="140" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="760.0" y="907.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">…</text>
+<rect x="830" y="890" width="140" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="900.0" y="907.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">°C</text>
+<rect x="30" y="916" width="380" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="220.0" y="933.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">Outdoor temperature</text>
+<rect x="410" y="916" width="140" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="480.0" y="933.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">…</text>
+<rect x="550" y="916" width="140" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="620.0" y="933.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">…</text>
+<rect x="690" y="916" width="140" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="760.0" y="933.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">…</text>
+<rect x="830" y="916" width="140" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="900.0" y="933.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">°C</text>
+<rect x="30" y="942" width="380" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="220.0" y="959.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">Kitchen humidity</text>
+<rect x="410" y="942" width="140" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="480.0" y="959.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">…</text>
+<rect x="550" y="942" width="140" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="620.0" y="959.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">…</text>
+<rect x="690" y="942" width="140" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="760.0" y="959.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">…</text>
+<rect x="830" y="942" width="140" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="900.0" y="959.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">%</text>
+<rect x="30" y="968" width="380" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="220.0" y="985.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">Outdoor humidity</text>
+<rect x="410" y="968" width="140" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="480.0" y="985.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">…</text>
+<rect x="550" y="968" width="140" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="620.0" y="985.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">…</text>
+<rect x="690" y="968" width="140" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="760.0" y="985.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">…</text>
+<rect x="830" y="968" width="140" height="26" fill="#ffffff" stroke="#666666"/>
+<text x="900.0" y="985.5" font-size="13" fill="#222222" text-anchor="middle" font-weight="normal">%</text>
+</svg>
