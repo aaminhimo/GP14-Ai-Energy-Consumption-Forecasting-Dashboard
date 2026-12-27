@@ -7,8 +7,8 @@
 |---|---|---|---|---|---|
 | FR-01 | UC-01; SD-01; ERD `measurements` | v0.2.0 | `src/backend/ingest/download.py`, `src/backend/ingest/loader.py` | `tests/unit/test_loader_validation.py`, `tests/integration/test_ingest.py` | Designed |
 | FR-02 | UC-03; SD-02 | v0.3.0 | `src/backend/app/api/measurements.py`, `services/measurement_service.py` | `tests/integration/test_measurements_api.py` | Designed |
-| FR-03 | UC-03; SD-02 | v0.4.0 | `src/frontend/js/history.js` | `tests/system/test_history_page.py` | Designed |
-| FR-04 | UC-03; SD-02 | v0.4.0 | `services/measurement_service.py` (summary), `src/frontend/js/history.js` | `tests/unit/test_summary_stats.py` | Designed |
+| FR-03 | UC-03; SD-02; [history design](history_dashboard_design.md) | v0.4.0 | `src/frontend/history.js` | `tests/system/test_history_page.py` | Designed |
+| FR-04 | UC-03; SD-02; [history design](history_dashboard_design.md) | v0.4.0 | `services/measurement_service.py` (summary), `src/frontend/history.js` | `tests/unit/test_summary_stats.py`, `tests/system/test_history_page.py` | Designed |
 | FR-05 | UC-02; SD-01 | v0.5.0 | `src/ml/features.py`, `src/ml/training.py` | `tests/unit/test_features.py`, `tests/unit/test_training.py` | Passing (local tests) |
 | FR-06 | UC-02; SD-01; ERD `model_runs` | v0.5.0 | `src/ml/train.py`, `src/ml/training.py`, `src/ml/run_records.py` | `tests/unit/test_training.py`, `tests/unit/test_robust_candidates.py`, `tests/integration/test_training_pipeline.py` | Passing (local tests) |
 | FR-07 | UC-05; SD-03 | v0.6.0 | `src/backend/app/api/predictions.py`, `services/prediction_service.py` | `tests/component/test_prediction_service.py`, `tests/integration/test_predict_api.py` | Designed |
@@ -19,7 +19,7 @@
 | FR-12 | UC-06; SD-05; ERD `replay_sessions` | v0.8.0 | `src/backend/app/api/replay.py`, `services/replay_service.py` | `tests/integration/test_replay_api.py` | Designed |
 | FR-13 | UC-06; SD-05 | v0.8.0 | `services/replay_service.py`, `services/prediction_service.py` | `tests/integration/test_replay_api.py` | Designed |
 | FR-14 | UC-07; SD-05; ERD `alerts` | v0.9.0 | `services/alert_service.py` | `tests/unit/test_alert_rules.py` | Designed |
-| FR-15 | UC-07 | v0.9.0 | `src/backend/app/api/alerts.py`, `services/alert_service.py` | `tests/integration/test_alerts_api.py` | Designed |
+| FR-15 | UC-07 | v0.9.0 | `src/backend/app/api/alerts.py` | `tests/integration/test_alerts_api.py` | Designed |
 | FR-16 | UC-07 | v0.9.0 | `src/backend/app/api/reports.py`, `services/report_service.py` | `tests/integration/test_reports_api.py` | Designed |
 | NFR-03 | SD-03 error paths | v0.6.0 | `api/predictions.py` | `tests/integration/test_predict_api.py` | Designed |
 | NFR-04 | [ML pipeline evaluation](ml_pipeline.md) | v0.5.0 | `src/ml/train.py`, `src/ml/training.py` | `tests/unit/test_training.py`, `tests/unit/test_robust_candidates.py`, `tests/integration/test_training_pipeline.py`, generated `models/metrics.json` | Passing (repeated local evaluation; both MAE baselines beaten; environmental sensitivity verified; 36 tests passed) |
