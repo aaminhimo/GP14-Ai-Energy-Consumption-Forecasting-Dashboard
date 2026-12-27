@@ -9,3 +9,4 @@ numpy==2.4.6
 scikit-learn==1.9.1
 mlflow==3.19.0
 joblib==1.6.0
+playwright==1.66.1
