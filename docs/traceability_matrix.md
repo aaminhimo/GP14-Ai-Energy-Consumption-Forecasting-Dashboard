@@ -12,8 +12,8 @@
 | FR-06 | UC-02; SD-01; ERD `model_runs` | v0.5.0 | `src/ml/train.py`, `src/ml/evaluate.py`, `src/ml/model_store.py` | `tests/ml/test_model_quality.py` | Designed |
 | FR-07 | UC-05; SD-03 | v0.6.0 | `src/backend/app/api/predictions.py`, `services/prediction_service.py` | `tests/component/test_prediction_service.py`, `tests/integration/test_predict_api.py` | Designed |
 | FR-08 | UC-05; SD-03; ERD `predictions` | v0.6.0 | `services/prediction_service.py`, `models.py` | `tests/integration/test_predict_api.py` | Designed |
-| FR-09 | UC-04; SD-04 | v0.7.0 | `src/backend/app/api/compare.py`, `src/frontend/js/compare.js` | `tests/system/test_compare_page.py` | Designed |
-| FR-10 | UC-04; SD-04 | v0.7.0 | `services/comparison_service.py`, `src/ml/evaluate.py` | `tests/unit/test_metrics.py` | Designed |
+| FR-09 | UC-04; SD-04; [comparison design](comparison_design.md) | v0.7.0 | `src/backend/app/api/compare.py`, `services/comparison_service.py`, `src/frontend/compare.js` | `tests/integration/test_compare_api.py`, `tests/system/test_compare_page.py` | Designed |
+| FR-10 | UC-04; SD-04; [comparison design](comparison_design.md) | v0.7.0 | `services/comparison_service.py`, `src/ml/training.py` (`scores`) | `tests/unit/test_metrics.py`, `tests/system/test_compare_page.py` | Designed |
 | FR-11 | UC-05; SD-03 | v0.8.0 | `src/frontend/js/whatif.js` | `tests/system/test_whatif_flow.py` | Designed |
 | FR-12 | UC-06; SD-05; ERD `replay_sessions` | v0.8.0 | `src/backend/app/api/replay.py`, `services/replay_service.py` | `tests/integration/test_replay_api.py` | Designed |
 | FR-13 | UC-06; SD-05 | v0.8.0 | `services/replay_service.py`, `services/prediction_service.py` | `tests/integration/test_replay_api.py` | Designed |
