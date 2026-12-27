@@ -1,0 +1,75 @@
+classDiagram
+    class PredictionAPI {
+        <<FastAPI router>>
+        +post_predict(request, session)
+        +list_predictions(limit, offset, session)
+        +get_prediction(id, session)
+    }
+    class PredictionRequest {
+        +timestamp
+        +conditions
+    }
+    class PredictionService {
+        <<module>>
+        +get_model_version()
+        +predict_what_if(timestamp, conditions)
+        +predict_next_step_batch(frame)
+        +save_predictions(session, predictions, source)
+    }
+    class ModelStore {
+        +load(path)
+        +is_loaded()
+        +get_model_version()
+        +get_model(mode)
+        +get_model_run_version(mode)
+        +next_step_conditions
+    }
+    class FeatureModule {
+        <<existing module>>
+        +feature_names(mode)
+        +build_features(frame, mode)
+    }
+    class PredictionResult {
+        +measurement_id
+        +timestamp
+        +mode
+        +predicted_wh
+        +input_features
+        +model_version
+        +model_run_version
+    }
+    class Prediction {
+        +id PK
+        +measurement_id FK nullable
+        +model_run_id FK
+        +source
+        +input_features
+        +predicted_wh
+        +created_at
+    }
+    class ModelRun {
+        <<existing ORM>>
+        +id PK
+        +version UK
+        +algorithm
+        +artifact_path
+    }
+    class Measurement {
+        <<existing ORM>>
+        +id PK
+        +timestamp
+        +appliances_wh
+        +conditions
+    }
+    class ComparisonReplayServices {
+        <<future callers>>
+    }
+    PredictionAPI ..> PredictionRequest : validates
+    PredictionAPI ..> PredictionService : calls
+    ComparisonReplayServices ..> PredictionService : batch inference and save
+    PredictionService ..> ModelStore : uses
+    PredictionService ..> FeatureModule : reuses
+    PredictionService ..> PredictionResult : returns
+    PredictionService ..> Prediction : persists and retrieves
+    ModelRun "1" <-- "0..*" Prediction : model_run_id
+    Measurement "0..1" <-- "0..*" Prediction : measurement_id
