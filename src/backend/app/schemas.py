@@ -157,3 +157,21 @@ class ReplayStep(BaseModel):
     reading: ReplayReading | None = None
     predicted_wh: float | None = None
     alert: ReplayAlert | None = None
+
+
+class AlertRecord(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    replay_session_id: int
+    prediction_id: int
+    reading_ts: datetime
+    kind: str
+    value_wh: float
+    threshold_wh: float
+    created_at: datetime
+
+
+class AlertLog(BaseModel):
+    count: int  # all matching alerts, not only this page
+    alerts: list[AlertRecord]

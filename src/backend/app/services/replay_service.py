@@ -111,8 +111,9 @@ def next_reading(session: Session, replay_id: int) -> dict:
         reading["appliances_wh"], prediction.predicted_wh, replay.threshold_wh)
 
     _advance(session, replay, cursor_ts=reading["timestamp"])
-    prediction_service.save_predictions(session, [prediction], "replay")
-    # v0.9.0: save the alert here, before the commit, so one reading creates one alert.
+    [stored] = prediction_service.save_predictions(session, [prediction], "replay")
+    if alert:  # stored with the prediction and position, so one reading creates one alert
+        alert_service.save_alert(session, alert, replay.id, stored.id, reading["timestamp"])
     session.commit()
     return {
         "finished": False,

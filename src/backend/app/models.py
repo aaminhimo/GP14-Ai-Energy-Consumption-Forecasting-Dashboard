@@ -90,3 +90,24 @@ class ReplaySession(Base):
     created_at: Mapped[datetime] = mapped_column(
         default=lambda: datetime.now(timezone.utc).replace(tzinfo=None),
     )
+
+
+class Alert(Base):
+    """One reading above the threshold of a replay. A prediction raises at most one alert."""
+
+    __tablename__ = "alerts"
+    __table_args__ = (
+        CheckConstraint("kind IN ('actual', 'predicted')", name="ck_alert_kind"),
+        CheckConstraint("value_wh > threshold_wh", name="ck_alert_above_threshold"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    replay_session_id: Mapped[int] = mapped_column(ForeignKey("replay_sessions.id"), index=True)
+    prediction_id: Mapped[int] = mapped_column(ForeignKey("predictions.id"), unique=True)
+    reading_ts: Mapped[datetime] = mapped_column(index=True)
+    value_wh: Mapped[float]
+    threshold_wh: Mapped[float]
+    kind: Mapped[str]
+    created_at: Mapped[datetime] = mapped_column(
+        default=lambda: datetime.now(timezone.utc).replace(tzinfo=None),
+    )

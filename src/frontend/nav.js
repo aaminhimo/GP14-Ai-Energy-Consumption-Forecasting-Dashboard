@@ -5,7 +5,7 @@ const PAGES = [
   { name: "Comparison", file: "compare.html", ready: true },
   { name: "What-if", file: "whatif.html", ready: true },
   { name: "Replay", file: "replay.html", ready: true },
-  { name: "Alerts", file: "alerts.html", ready: false },
+  { name: "Alerts", file: "alerts.html", ready: true },
   { name: "Reports", file: "reports.html", ready: false },
 ];
 
