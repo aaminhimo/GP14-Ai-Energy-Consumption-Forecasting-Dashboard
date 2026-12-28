@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alerts - AI Energy Consumption Forecasting Dashboard</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav id="nav" aria-label="Pages"></nav>
+  <main>
+    <h1>Alert log</h1>
+    <p>A replay adds an alert when the actual or predicted energy of a reading is above its threshold.</p>
+
+    <form id="controls" class="controls" novalidate>
+      <label>From (optional)
+        <input type="date" id="start" min="2016-01-11" max="2016-05-27">
+      </label>
+      <label>To (optional)
+        <input type="date" id="end" min="2016-01-11" max="2016-05-27">
+      </label>
+      <button type="submit" id="show">Show</button>
+    </form>
+
+    <p id="message" class="message" role="status" hidden></p>
+
+    <section id="log" hidden>
+      <h2><span id="alert-count"></span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Time of the reading</th><th scope="col" class="text">Above the threshold</th><th scope="col">Value (Wh)</th><th scope="col">Threshold (Wh)</th><th scope="col">Replay</th></tr>
+          </thead>
+          <tbody id="alert-rows"></tbody>
+        </table>
+      </div>
+      <p class="actions"><button type="button" id="more" class="secondary" hidden>Show more</button></p>
+    </section>
+  </main>
+  <script src="nav.js"></script>
+  <script src="alerts.js"></script>
+</body>
+</html>
