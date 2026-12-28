@@ -9,7 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy.exc import SQLAlchemyError
 
 from src.backend.app import config
-from src.backend.app.api import compare, measurements, predictions, replay
+from src.backend.app.api import alerts, compare, measurements, predictions, replay
 from src.backend.app.db import Base
 from src.ml.model_store import MODEL_PATH, model_store
 
@@ -35,6 +35,7 @@ app.include_router(measurements.router)
 app.include_router(predictions.router)
 app.include_router(compare.router)
 app.include_router(replay.router)
+app.include_router(alerts.router)
 
 
 @app.exception_handler(RequestValidationError)
