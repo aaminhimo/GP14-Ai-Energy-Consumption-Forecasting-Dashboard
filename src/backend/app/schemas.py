@@ -1,6 +1,6 @@
 """Request and response models."""
 from datetime import datetime
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, field_validator
 
@@ -115,3 +115,45 @@ class CompareResponse(BaseModel):
     includes_training_data: bool | None  # None when the training period is not known
     metrics: ComparisonMetrics
     points: list[ComparisonPoint]
+
+
+class ReplayRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    start_ts: datetime
+    speed: Annotated[int, Field(strict=True, ge=1, le=600)] = 60
+    threshold_wh: Annotated[ConditionValue, Field(gt=0)] | None = None  # None: the default threshold
+
+
+class ReplayCreated(BaseModel):
+    session_id: int
+
+
+class ReplayStatusRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    status: Literal["running", "paused", "finished"]
+
+
+class ReplayStatus(ReplayCreated):
+    status: str
+
+
+class ReplayReading(BaseModel):
+    ts: datetime
+    appliances_wh: int
+
+
+class ReplayAlert(BaseModel):
+    kind: str
+    value_wh: float
+    threshold_wh: float
+
+
+class ReplayStep(BaseModel):
+    """The next reading, or only `finished` at the end of the data."""
+
+    finished: bool
+    reading: ReplayReading | None = None
+    predicted_wh: float | None = None
+    alert: ReplayAlert | None = None

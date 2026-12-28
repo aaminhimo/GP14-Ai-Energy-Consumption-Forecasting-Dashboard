@@ -69,3 +69,24 @@ class Prediction(Base):
     created_at: Mapped[datetime] = mapped_column(
         default=lambda: datetime.now(timezone.utc).replace(tzinfo=None),
     )
+
+
+class ReplaySession(Base):
+    """One simulated live replay and its position in the data."""
+
+    __tablename__ = "replay_sessions"
+    __table_args__ = (
+        CheckConstraint("status IN ('running', 'paused', 'finished')", name="ck_replay_status"),
+        CheckConstraint("speed BETWEEN 1 AND 600", name="ck_replay_speed"),
+        CheckConstraint("threshold_wh > 0", name="ck_replay_threshold"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    start_ts: Mapped[datetime]
+    cursor_ts: Mapped[datetime]  # the last reading returned, or start_ts
+    speed: Mapped[int]
+    threshold_wh: Mapped[float]
+    status: Mapped[str]
+    created_at: Mapped[datetime] = mapped_column(
+        default=lambda: datetime.now(timezone.utc).replace(tzinfo=None),
+    )
