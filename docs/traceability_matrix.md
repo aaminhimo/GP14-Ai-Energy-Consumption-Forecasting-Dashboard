@@ -16,8 +16,8 @@
 | FR-09 | UC-04; SD-04; [comparison design](comparison_design.md) | v0.7.0 | `src/backend/app/api/compare.py`, `services/comparison_service.py`, `src/frontend/compare.js` | `tests/integration/test_compare_api.py`, `tests/system/test_compare_page.py` | Designed |
 | FR-10 | UC-04; SD-04; [comparison design](comparison_design.md) | v0.7.0 | `services/comparison_service.py`, `src/ml/training.py` (`scores`) | `tests/unit/test_metrics.py`, `tests/system/test_compare_page.py` | Designed |
 | FR-11 | UC-05; SD-03 | v0.8.0 | `src/frontend/js/whatif.js` | `tests/system/test_whatif_flow.py` | Designed |
-| FR-12 | UC-06; SD-05; ERD `replay_sessions` | v0.8.0 | `src/backend/app/api/replay.py`, `services/replay_service.py` | `tests/integration/test_replay_api.py` | Designed |
-| FR-13 | UC-06; SD-05 | v0.8.0 | `services/replay_service.py`, `services/prediction_service.py` | `tests/integration/test_replay_api.py` | Designed |
+| FR-12 | UC-06; SD-05; ERD `replay_sessions`; [replay backend design](replay_backend_design.md) | v0.8.0 | `src/backend/app/api/replay.py`, `services/replay_service.py` | `tests/integration/test_replay_api.py` | Designed |
+| FR-13 | UC-06; SD-05; [replay backend design](replay_backend_design.md) | v0.8.0 | `services/replay_service.py`, `services/prediction_service.py` | `tests/integration/test_replay_api.py` | Designed |
 | FR-14 | UC-07; SD-05; ERD `alerts` | v0.9.0 | `services/alert_service.py` | `tests/unit/test_alert_rules.py` | Designed |
 | FR-15 | UC-07 | v0.9.0 | `src/backend/app/api/alerts.py` | `tests/integration/test_alerts_api.py` | Designed |
 | FR-16 | UC-07 | v0.9.0 | `src/backend/app/api/reports.py`, `services/report_service.py` | `tests/integration/test_reports_api.py` | Designed |
