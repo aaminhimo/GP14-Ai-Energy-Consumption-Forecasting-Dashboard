@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What-if - AI Energy Consumption Forecasting Dashboard</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav id="nav" aria-label="Pages"></nav>
+  <main>
+    <h1>What-if prediction</h1>
+    <p>The form starts with the average of every reading. Change any value to see what the model predicts.</p>
+
+    <form id="whatif" novalidate>
+      <div class="controls">
+        <label>Date and time
+          <input type="datetime-local" id="timestamp" value="2016-05-27T18:00" required>
+        </label>
+        <label>Lights (Wh)
+          <input type="number" id="lights_wh" step="any" min="0" required>
+        </label>
+      </div>
+
+      <h2>Rooms</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Place</th><th scope="col">Temperature (°C)</th><th scope="col">Humidity (%)</th></tr>
+          </thead>
+          <tbody id="rooms"></tbody>
+        </table>
+      </div>
+
+      <h2>Weather</h2>
+      <div id="weather" class="controls"></div>
+
+      <p class="actions"><button type="submit" id="predict">Predict</button></p>
+    </form>
+
+    <p id="message" class="message" role="status" hidden></p>
+
+    <section id="result" class="result" aria-live="polite" hidden>
+      <h2>Predicted appliance energy</h2>
+      <p class="figure"><span id="predicted-wh"></span> Wh <small>in 10 minutes</small></p>
+      <p>Model version: <span id="model-version"></span></p>
+    </section>
+  </main>
+  <script src="nav.js"></script>
+  <script src="whatif.js"></script>
+</body>
+</html>

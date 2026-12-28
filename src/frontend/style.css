@@ -42,19 +42,30 @@ h2 { font-size: 17px; margin: 24px 0 8px; }
 /* Forms */
 .controls { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: flex-end; }
 .controls label { font-size: 14px; }
-.controls input[type="date"], .controls select { display: block; margin-top: 4px; }
+.controls label > input:not([type="checkbox"]), .controls select { display: block; margin-top: 4px; }
 .controls fieldset { display: flex; gap: 14px; border: 0; margin: 0; padding: 0 0 8px; }
-input[type="date"], select, button {
+input[type="date"], input[type="datetime-local"], input[type="number"], select, button {
   font: inherit; height: 38px; padding: 6px 10px; border: 1px solid #7a838d; border-radius: 4px;
   background: var(--surface); color: var(--text);
 }
 button { background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: bold; padding: 6px 22px; cursor: pointer; }
 button:disabled { opacity: 0.6; cursor: wait; }
+button.secondary { background: var(--surface); color: var(--accent); }
+button.secondary:disabled { cursor: not-allowed; }
+input[type="number"] { width: 130px; }
+input[aria-invalid="true"] { border: 2px solid #b3261e; background: #fdeaea; }
+.actions { margin: 20px 0 0; }
 :focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
 
 /* Message line */
 .message { margin: 14px 0; padding: 9px 12px; background: #fff7dd; border: 1px solid #c9a93a; border-radius: 4px; }
 .message.error { background: #fdeaea; border-color: #b3261e; }
+
+/* Main figure of a page */
+.result { margin-top: 14px; padding: 4px 16px 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; }
+.result h2 { margin-top: 10px; }
+.figure { margin: 4px 0; font-size: 30px; font-weight: bold; }
+.figure small { font-size: 15px; font-weight: normal; color: var(--text-soft); }
 
 /* Charts and tables */
 .chart { box-sizing: content-box; height: 300px; margin-top: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; }
