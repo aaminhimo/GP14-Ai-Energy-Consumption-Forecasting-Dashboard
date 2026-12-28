@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports - AI Energy Consumption Forecasting Dashboard</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav id="nav" aria-label="Pages"></nav>
+  <main>
+    <h1>Summary report</h1>
+
+    <form id="controls" class="controls" novalidate>
+      <label>Start date
+        <input type="date" id="start" min="2016-01-11" max="2016-05-27" value="2016-05-21">
+      </label>
+      <label>End date
+        <input type="date" id="end" min="2016-01-11" max="2016-05-27" value="2016-05-27">
+      </label>
+      <button type="submit" id="show">Show</button>
+      <a id="export" class="button" download hidden>Export CSV</a>
+    </form>
+
+    <p id="message" class="message" role="status" hidden></p>
+
+    <div id="report" hidden>
+      <section>
+        <h2>Appliance energy</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Measure</th><th scope="col">Value</th><th scope="col">Unit</th></tr></thead>
+            <tbody id="energy-rows"></tbody>
+          </table>
+        </div>
+        <div id="chart-days" class="chart"></div>
+      </section>
+
+      <section>
+        <h2>Prediction errors</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">Unit</th></tr></thead>
+            <tbody id="error-rows"></tbody>
+          </table>
+        </div>
+        <p id="model-note"></p>
+      </section>
+
+      <section>
+        <h2>Alerts</h2>
+        <p id="alert-note"></p>
+        <div id="alert-table" class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Time of the reading</th><th scope="col" class="text">Above the threshold</th><th scope="col">Value (Wh)</th><th scope="col">Threshold (Wh)</th></tr></thead>
+            <tbody id="alert-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="vendor/plotly-basic.min.js"></script>
+  <script src="nav.js"></script>
+  <script src="reports.js"></script>
+</body>
+</html>

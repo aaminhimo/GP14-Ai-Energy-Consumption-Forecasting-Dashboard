@@ -50,6 +50,10 @@ input[type="date"], input[type="datetime-local"], input[type="number"], select, 
 }
 button { background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: bold; padding: 6px 22px; cursor: pointer; }
 button:disabled { opacity: 0.6; cursor: wait; }
+a.button {
+  display: inline-block; height: 38px; padding: 7px 22px; border: 1px solid var(--accent); border-radius: 4px;
+  background: var(--surface); color: var(--accent); font-weight: bold; text-decoration: none;
+}
 button.secondary { background: var(--surface); color: var(--accent); }
 button.secondary:disabled { cursor: not-allowed; }
 input[type="number"] { width: 130px; }

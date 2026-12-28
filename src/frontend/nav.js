@@ -1,12 +1,12 @@
 // Navigation bar shared by every page.
-// When a page is built, set its "ready" value to true.
+// Set "ready" to false to show a page that is not built yet as disabled.
 const PAGES = [
   { name: "History", file: "history.html", ready: true },
   { name: "Comparison", file: "compare.html", ready: true },
   { name: "What-if", file: "whatif.html", ready: true },
   { name: "Replay", file: "replay.html", ready: true },
   { name: "Alerts", file: "alerts.html", ready: true },
-  { name: "Reports", file: "reports.html", ready: false },
+  { name: "Reports", file: "reports.html", ready: true },
 ];
 
 function buildNav() {
