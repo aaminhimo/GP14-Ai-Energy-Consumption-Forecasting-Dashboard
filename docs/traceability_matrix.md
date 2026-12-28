@@ -5,8 +5,8 @@
 
 | Requirement ID | Use Case / Design Element | Increment / Version | Implementation Module(s) | Test(s) | Status |
 |---|---|---|---|---|---|
-| FR-01 | UC-01; SD-01; ERD `measurements` | v0.2.0 | `src/backend/ingest/download.py`, `src/backend/ingest/loader.py` | `tests/unit/test_loader_validation.py`, `tests/integration/test_ingest.py` | Designed |
-| FR-02 | UC-03; SD-02 | v0.3.0 | `src/backend/app/api/measurements.py`, `services/measurement_service.py` | `tests/integration/test_measurements_api.py` | Designed |
+| FR-01 | UC-01; SD-01; ERD `measurements` | v0.2.0 | `src/backend/ingest/download.py`, `src/backend/ingest/loader.py` | `tests/unit/test_loader_validation.py`, `tests/integration/test_ingest.py` | Passing (local tests) |
+| FR-02 | UC-03; SD-02 | v0.3.0 | `src/backend/app/api/measurements.py`, `services/measurement_service.py` | `tests/integration/test_measurements_api.py` | Passing (local tests) |
 | FR-03 | UC-03; SD-02; [history design](history_dashboard_design.md) | v0.4.0 | `src/frontend/history.js` | `tests/system/test_history_page.py` | Designed |
 | FR-04 | UC-03; SD-02; [history design](history_dashboard_design.md) | v0.4.0 | `services/measurement_service.py` (summary), `src/frontend/history.js` | `tests/unit/test_summary_stats.py`, `tests/system/test_history_page.py` | Designed |
 | FR-05 | UC-02; SD-01 | v0.5.0 | `src/ml/features.py`, `src/ml/training.py` | `tests/unit/test_features.py`, `tests/unit/test_training.py` | Passing (local tests) |
