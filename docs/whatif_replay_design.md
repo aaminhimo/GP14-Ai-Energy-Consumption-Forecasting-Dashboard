@@ -6,7 +6,6 @@ Requirements: FR-11, FR-12, FR-13. Use cases: UC-05, UC-06. Replay API: [api_con
 - Form: date and time, lights (Wh), temperature and humidity for rooms 1-9, outdoor weather.
 - Pre-filled with typical values (means from `/api/measurements/summary`).
 - Result: predicted Wh and model version.
-- Humidity must be from 0 to 100. Lights, pressure, wind speed and visibility cannot be negative.
 - Missing or invalid value: highlight the field and send nothing. No model (`503`): show "model unavailable".
 
 Request, as built in the [prediction API](prediction_api_design.md):
@@ -32,10 +31,16 @@ stateDiagram-v2
   finished --> [*]
 ```
 
-## Made-up data
-Until the APIs exist, the pages use sample responses in the agreed format, with a visible "sample data" label.
+## Details settled while building
+- The pages use the real prediction and replay APIs. The sample data that was planned here was not needed.
+- Humidity must be from 0 to 100. Lights, pressure, wind speed and visibility cannot be negative.
+- The next reading is requested only after the previous answer has arrived, so two requests never overlap.
+- If the server cannot be reached, the replay pauses and can be resumed.
+- Readings with an alert are circled on the chart.
 
 ## Test plan
+Files: `tests/system/test_whatif_page.py` and `tests/system/test_replay_page.py`.
+
 | Test | Expected |
 |---|---|
 | Open What-if | Form is pre-filled |
@@ -46,3 +51,4 @@ Until the APIs exist, the pages use sample responses in the agreed format, with 
 | Pause, then resume | Chart stops, then continues without repeats |
 | Stop, or reach end of data | No further requests |
 | Reading above threshold | Alert banner shown |
+| Server cannot be reached during a replay | Replay pauses with a message, and can be resumed |
