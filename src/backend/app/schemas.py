@@ -1,5 +1,5 @@
 """Request and response models."""
-from datetime import datetime
+from datetime import date, datetime
 from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, field_validator
@@ -175,3 +175,36 @@ class AlertRecord(BaseModel):
 class AlertLog(BaseModel):
     count: int  # all matching alerts, not only this page
     alerts: list[AlertRecord]
+
+
+class ReportEnergy(BaseModel):
+    total_wh: float
+    mean_wh: float
+    min_wh: float
+    max_wh: float
+
+
+class ReportDay(BaseModel):
+    date: date
+    readings: int
+    total_wh: float
+    mean_wh: float
+    max_wh: float
+
+
+class ReportAlerts(BaseModel):
+    count: int
+    readings: int  # different readings; replaying a period twice logs its alerts twice
+    items: list[AlertRecord]
+
+
+class ReportResponse(BaseModel):
+    start: datetime
+    end: datetime
+    count: int
+    energy: ReportEnergy | None  # None when the period has no readings
+    days: list[ReportDay]
+    model_version: str | None  # None when no trained model is available
+    includes_training_data: bool | None
+    metrics: ComparisonMetrics
+    alerts: ReportAlerts
