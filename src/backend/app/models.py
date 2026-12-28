@@ -1,9 +1,12 @@
 """ORM tables (see uml/data/erd.mmd)."""
-from datetime import datetime
+from datetime import datetime, timezone
 
+from sqlalchemy import CheckConstraint, ForeignKey, JSON
 from sqlalchemy.orm import Mapped, mapped_column
 
 from src.backend.app.db import Base
+# Register the existing model_runs table before creating its foreign key.
+from src.ml.run_records import ModelRun
 
 
 class Measurement(Base):
@@ -39,3 +42,30 @@ class Measurement(Base):
     windspeed: Mapped[float]
     visibility: Mapped[float]
     tdewpoint: Mapped[float]
+
+
+class Prediction(Base):
+    """Stored model inference; sources and links match the ERD."""
+
+    __tablename__ = "predictions"
+    __table_args__ = (
+        CheckConstraint("source IN ('whatif', 'compare', 'replay')", name="ck_prediction_source"),
+        CheckConstraint(
+            "(source = 'whatif' AND measurement_id IS NULL) OR "
+            "(source IN ('compare', 'replay') AND measurement_id IS NOT NULL)",
+            name="ck_prediction_measurement",
+        ),
+        CheckConstraint("predicted_wh >= 0", name="ck_prediction_nonnegative"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    measurement_id: Mapped[int | None] = mapped_column(
+        ForeignKey("measurements.id"), index=True,
+    )
+    model_run_id: Mapped[int] = mapped_column(ForeignKey("model_runs.id"), index=True)
+    source: Mapped[str]
+    input_features: Mapped[dict] = mapped_column(JSON)
+    predicted_wh: Mapped[float]
+    created_at: Mapped[datetime] = mapped_column(
+        default=lambda: datetime.now(timezone.utc).replace(tzinfo=None),
+    )
