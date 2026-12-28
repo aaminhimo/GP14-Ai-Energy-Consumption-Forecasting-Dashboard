@@ -6,9 +6,10 @@ Requirements: FR-11, FR-12, FR-13. Use cases: UC-05, UC-06. Replay API: [api_con
 - Form: date and time, lights (Wh), temperature and humidity for rooms 1-9, outdoor weather.
 - Pre-filled with typical values (means from `/api/measurements/summary`).
 - Result: predicted Wh and model version.
+- Humidity must be from 0 to 100. Lights, pressure, wind speed and visibility cannot be negative.
 - Missing or invalid value: highlight the field and send nothing. No model (`503`): show "model unavailable".
 
-Proposed request, **to agree with Harbieh**:
+Request, as built in the [prediction API](prediction_api_design.md):
 `POST /api/predict {"timestamp": "...", "conditions": {<25 condition columns>}}`
 returning `{"predicted_wh": 0.0, "unit": "Wh", "model_version": "..."}`.
 
