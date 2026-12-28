@@ -11,7 +11,7 @@
 
 ## Interface (`services/alert_service.py`)
 `evaluate(actual_wh, predicted_wh=None, threshold_wh=None)` returns `None` or an `Alert` with `kind`, `value_wh`, `threshold_wh`.
-Saving alerts, the alert log and avoiding repeats of the same reading come later in v0.9.0.
+Saving alerts, the alert log and the report are in [alert_log_report_design.md](alert_log_report_design.md).
 
 ## Test plan (`tests/unit/test_alert_rules.py`)
 Below and exactly at the threshold (no alert); actual over; predicted over; both over; missing prediction; custom and default threshold; invalid threshold.
