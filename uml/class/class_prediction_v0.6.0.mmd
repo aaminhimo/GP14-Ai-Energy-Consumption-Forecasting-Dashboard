@@ -1,9 +1,9 @@
 classDiagram
     class PredictionAPI {
         <<FastAPI router>>
-        +post_predict(request, session)
-        +list_predictions(limit, offset, session)
-        +get_prediction(id, session)
+        +predict(request, session)
+        +predictions(limit, offset, session)
+        +prediction(prediction_id, session)
     }
     class PredictionRequest {
         +timestamp
@@ -12,13 +12,18 @@ classDiagram
     class PredictionService {
         <<module>>
         +get_model_version()
+        +get_model_run_version(mode=next_step)
         +predict_what_if(timestamp, conditions)
         +predict_next_step_batch(frame)
         +save_predictions(session, predictions, source)
+        +list_predictions(session, limit, offset)
+        +get_prediction(session, prediction_id)
     }
     class ModelStore {
         +load(path)
         +is_loaded()
+        +get_bundle()
+        +clear()
         +get_model_version()
         +get_model(mode)
         +get_model_run_version(mode)
