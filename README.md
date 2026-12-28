@@ -110,3 +110,10 @@ Open http://localhost:8000/api/health.
 Then open http://localhost:8000/api/health. To load the dataset:
 
     docker compose run --rm app python -m src.backend.ingest.loader
+
+## Data versioning (DVC)
+
+The dataset version is recorded in `data/raw/energydata_complete.csv.dvc`. No DVC remote is set up; the ingestion loader downloads the data.
+
+    pip install -r requirements-dev.txt
+    dvc status
