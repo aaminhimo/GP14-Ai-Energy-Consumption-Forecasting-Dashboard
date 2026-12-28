@@ -9,7 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy.exc import SQLAlchemyError
 
 from src.backend.app import config
-from src.backend.app.api import compare, measurements, predictions
+from src.backend.app.api import compare, measurements, predictions, replay
 from src.backend.app.db import Base
 from src.ml.model_store import MODEL_PATH, model_store
 
@@ -34,11 +34,12 @@ app = FastAPI(title="AI Energy Consumption Forecasting Dashboard", lifespan=life
 app.include_router(measurements.router)
 app.include_router(predictions.router)
 app.include_router(compare.router)
+app.include_router(replay.router)
 
 
 @app.exception_handler(RequestValidationError)
 async def request_validation_error(request: Request, error: RequestValidationError):
-    if request.url.path == "/api/predict":
+    if request.url.path == "/api/predict" or request.url.path.startswith("/api/replay"):
         # Avoid echoing unserializable input (such as NaN) in error responses.
         detail = [
             {"loc": entry["loc"], "msg": entry["msg"], "type": entry["type"]}
