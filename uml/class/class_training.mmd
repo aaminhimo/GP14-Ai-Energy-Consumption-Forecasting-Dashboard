@@ -2,15 +2,21 @@ classDiagram
     class TrainingEntry {
         <<module>>
         +prepare_features(frame, mode, condition_timing)
-        +train_all(engine, root, condition_timing)
+        +train_all(engine, root, condition_timing, track, estimators)
+        +validation_only(engine, condition_timing)
         +main()
     }
     class TrainingMethods {
         <<module>>
         +chronological_split(X, y, total_rows) Split
-        +candidates()
+        +candidates(mode)
+        +median_model(columns)
         +baseline_predictions(mode, split)
-        +train_mode(mode, split)
+        +fit_candidates(mode, split, record_candidate, estimators)
+        +validate_mode(mode, split)
+        +train_mode(mode, split, record_candidate, estimators)
+        +predict_wh(model, X)
+        +scores(actual, predicted)
     }
     class Split {
         +X_train
@@ -30,6 +36,13 @@ classDiagram
         +fit(X, y)
         +predict(X)
     }
+    class PersistenceBlendRegressor {
+        +estimator
+        +weight
+        +estimator_
+        +fit(X, y)
+        +predict(X)
+    }
     class ExperimentTracker {
         +candidate(mode, algorithm, model, validation)
         +final(mode, report, artifact_path, metrics_path)
@@ -46,8 +59,10 @@ classDiagram
         +artifact_path
     }
     TrainingEntry ..> FeatureModule : reuses
-    TrainingEntry ..> TrainingMethods : trains
+    TrainingEntry ..> TrainingMethods : validates and trains
     TrainingMethods ..> Split : creates
     TrainingMethods ..> Pipeline : fits and predicts
-    TrainingEntry ..> ExperimentTracker : logs
+    TrainingMethods ..> PersistenceBlendRegressor : builds candidate
+    PersistenceBlendRegressor ..> Pipeline : fits internal estimator
+    TrainingEntry ..> ExperimentTracker : logs full training
     TrainingEntry ..> ModelRun : records two modes

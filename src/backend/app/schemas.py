@@ -1,7 +1,8 @@
-"""Response models."""
-from typing import Any
+"""Request and response models."""
+from datetime import datetime
+from typing import Annotated, Any
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, field_validator
 
 
 class Stats(BaseModel):
@@ -18,3 +19,78 @@ class SummaryResponse(BaseModel):
 class MeasurementsResponse(SummaryResponse):
     downsampled: bool
     points: list[dict[str, Any]]
+
+
+# Finite numeric values only (no strings, booleans, NaN or infinity).
+ConditionValue = Annotated[FiniteFloat, Field(strict=True)]
+
+
+class Conditions(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    lights_wh: Annotated[ConditionValue, Field(ge=0)]
+    t1: ConditionValue
+    rh_1: ConditionValue
+    t2: ConditionValue
+    rh_2: ConditionValue
+    t3: ConditionValue
+    rh_3: ConditionValue
+    t4: ConditionValue
+    rh_4: ConditionValue
+    t5: ConditionValue
+    rh_5: ConditionValue
+    t6: ConditionValue
+    rh_6: ConditionValue
+    t7: ConditionValue
+    rh_7: ConditionValue
+    t8: ConditionValue
+    rh_8: ConditionValue
+    t9: ConditionValue
+    rh_9: ConditionValue
+    t_out: ConditionValue
+    press_mm_hg: ConditionValue
+    rh_out: ConditionValue
+    windspeed: ConditionValue
+    visibility: ConditionValue
+    tdewpoint: ConditionValue
+
+
+class PredictionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    timestamp: datetime
+    conditions: Conditions
+
+    @field_validator("timestamp", mode="before")
+    @classmethod
+    def require_date_and_time(cls, value):
+        if isinstance(value, datetime):
+            return value
+        if not isinstance(value, str) or not ("T" in value or " " in value):
+            raise ValueError("timestamp must be an ISO date and time")
+        return value
+
+    @field_validator("timestamp")
+    @classmethod
+    def require_dataset_clock(cls, value):
+        if value.tzinfo is not None:
+            raise ValueError("timestamp must be timezone-naive (dataset clock)")
+        return value
+
+
+class PredictionResponse(BaseModel):
+    predicted_wh: float
+    unit: str = "Wh"
+    model_version: str
+
+
+class PredictionRecord(BaseModel):
+    id: int
+    measurement_id: int | None
+    model_run_id: int
+    model_run_version: str
+    model_version: str
+    source: str
+    input_features: dict[str, Any]
+    predicted_wh: float
+    created_at: datetime
