@@ -7,8 +7,8 @@
 |---|---|---|---|---|---|
 | FR-01 | UC-01; SD-01; ERD `measurements` | v0.2.0 | `src/backend/ingest/download.py`, `src/backend/ingest/loader.py` | `tests/unit/test_loader_validation.py`, `tests/integration/test_ingest.py` | Passing (local tests) |
 | FR-02 | UC-03; SD-02 | v0.3.0 | `src/backend/app/api/measurements.py`, `services/measurement_service.py` | `tests/integration/test_measurements_api.py` | Passing (local tests) |
-| FR-03 | UC-03; SD-02; [history design](history_dashboard_design.md) | v0.4.0 | `src/frontend/history.js` | `tests/system/test_history_page.py` | Designed |
-| FR-04 | UC-03; SD-02; [history design](history_dashboard_design.md) | v0.4.0 | `services/measurement_service.py` (summary), `src/frontend/history.js` | `tests/unit/test_summary_stats.py`, `tests/system/test_history_page.py` | Designed |
+| FR-03 | UC-03; SD-02; [history design](history_dashboard_design.md) | v0.4.0 | `src/frontend/history.html`, `src/frontend/history.js` | `tests/system/test_history_page.py` | Passing |
+| FR-04 | UC-03; SD-02; [history design](history_dashboard_design.md) | v0.4.0 | `services/measurement_service.py` (summary), `src/frontend/history.html`, `src/frontend/history.js` | `tests/unit/test_summary_stats.py`, `tests/system/test_history_page.py` | Passing |
 | FR-05 | UC-02; SD-01 | v0.5.0 | `src/ml/features.py`, `src/ml/training.py` | `tests/unit/test_features.py`, `tests/unit/test_training.py` | Passing (local tests) |
 | FR-06 | UC-02; SD-01; ERD `model_runs` | v0.5.0 | `src/ml/train.py`, `src/ml/training.py`, `src/ml/run_records.py` | `tests/unit/test_training.py`, `tests/unit/test_robust_candidates.py`, `tests/integration/test_training_pipeline.py` | Passing (local tests) |
 | FR-07 | UC-05; SD-03; [prediction API design](prediction_api_design.md) | v0.6.0 | `src/ml/model_store.py`, `src/backend/app/api/predictions.py`, `src/backend/app/services/prediction_service.py`, `src/backend/app/schemas.py` | `tests/unit/test_model_store.py`, `tests/component/test_prediction_service.py`, `tests/integration/test_predict_api.py` | Passing (local tests; real what-if HTTP 200) |

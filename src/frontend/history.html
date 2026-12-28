@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>History - AI Energy Consumption Forecasting Dashboard</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav id="nav" aria-label="Pages"></nav>
+  <main>
+    <h1>Historical measurements</h1>
+
+    <form id="controls" class="controls" novalidate>
+      <label>Start date
+        <input type="date" id="start" min="2016-01-11" max="2016-05-27" value="2016-05-21">
+      </label>
+      <label>End date
+        <input type="date" id="end" min="2016-01-11" max="2016-05-27" value="2016-05-27">
+      </label>
+      <label>Indoor room
+        <select id="room">
+          <option value="1">Kitchen</option>
+          <option value="2">Living room</option>
+          <option value="3">Laundry room</option>
+          <option value="4">Office</option>
+          <option value="5">Bathroom</option>
+          <option value="7">Ironing room</option>
+          <option value="8">Teenager's room</option>
+          <option value="9">Parents' room</option>
+        </select>
+      </label>
+      <fieldset aria-label="Charts">
+        <label><input type="checkbox" id="show-energy" checked> Energy</label>
+        <label><input type="checkbox" id="show-temperature" checked> Temperature</label>
+        <label><input type="checkbox" id="show-humidity" checked> Humidity</label>
+      </fieldset>
+      <button type="submit" id="show">Show</button>
+    </form>
+
+    <p id="message" class="message" role="status" hidden></p>
+
+    <div id="chart-energy" class="chart" hidden></div>
+    <div id="chart-temperature" class="chart" hidden></div>
+    <div id="chart-humidity" class="chart" hidden></div>
+
+    <section id="summary" hidden>
+      <h2>Summary</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Variable</th><th scope="col">Min</th><th scope="col">Mean</th><th scope="col">Max</th><th scope="col">Unit</th></tr>
+          </thead>
+          <tbody id="summary-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="vendor/plotly-basic.min.js"></script>
+  <script src="nav.js"></script>
+  <script src="history.js"></script>
+</body>
+</html>

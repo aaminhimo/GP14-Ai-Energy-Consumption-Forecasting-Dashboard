@@ -4,9 +4,11 @@ import logging
 from fastapi import FastAPI, Request
 from fastapi.exception_handlers import request_validation_exception_handler
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy.exc import SQLAlchemyError
 
+from src.backend.app import config
 from src.backend.app.api import measurements, predictions
 from src.backend.app.db import Base
 from src.ml.model_store import MODEL_PATH, model_store
@@ -48,3 +50,12 @@ async def request_validation_error(request: Request, error: RequestValidationErr
 @app.get("/api/health")
 def health():
     return {"status": "ok", "model_loaded": model_store.is_loaded()}
+
+
+@app.get("/", include_in_schema=False)
+def home():
+    return RedirectResponse("/history.html")
+
+
+# Dashboard pages. Keep this last: it matches every address not handled above.
+app.mount("/", StaticFiles(directory=config.ROOT / "src" / "frontend"), name="frontend")
