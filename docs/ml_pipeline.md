@@ -146,6 +146,8 @@ Launch the MLflow interface using:
 
 Open `http://127.0.0.1:5000` in a browser. In MLflow 3.19.0, select Model training rather than GenAI and open the experiment. The version tag distinguishes the latest corrected evaluation from the earlier runs.
 
+![MLflow runs](images/mlflow_runs.png)
+
 ## 8. Model artifacts and database storage
 
 The training pipeline generates:
