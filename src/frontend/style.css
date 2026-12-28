@@ -64,3 +64,4 @@ th, td { padding: 7px 10px; border: 1px solid var(--border); text-align: right; 
 thead th { background: var(--bar); }
 th:first-child { text-align: left; }
 tbody th { font-weight: normal; }
+td.text, th.text { text-align: left; }

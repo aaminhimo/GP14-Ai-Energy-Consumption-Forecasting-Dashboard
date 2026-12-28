@@ -72,7 +72,7 @@ The model needs the six readings before each prediction:
 - The six readings before the start date are read as well, but they are not shown.
 - The first six readings of the dataset have no prediction, so they are left out of the comparison.
 
-**Training data.** The model learned from readings before 2016-05-07 04:40, so its errors there are not a fair test. The page opens on a period after that date, and shows a note when the chosen period starts before it. The date is read from `chronological_periods.test` in `models/metrics.json`.
+**Training data.** The model learned from readings before 2016-05-07 04:40, so its errors there are not a fair test. The page opens on a period after that date, and shows a note when the chosen period starts before it. The date is read from `chronological_periods.test` in `models/metrics.json`. If that file is missing or belongs to another model version, `includes_training_data` is `null` and the page says that it is not known.
 
 ## API
 `GET /api/compare?start=2016-05-21T00:00:00&end=2016-05-27T23:50:00`
@@ -94,6 +94,7 @@ The model needs the six readings before each prediction:
 | No reading in the period can be compared | `200` with `count` 0, no points, and `null` metrics |
 | No data has been loaded | `503` |
 | No trained model is available | `503` |
+| The predictions cannot be read or stored | `503` |
 
 Stored predictions are reused only when they have the source `compare` and come from the current model version. After retraining, new predictions are made.
 

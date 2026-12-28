@@ -94,3 +94,24 @@ class PredictionRecord(BaseModel):
     input_features: dict[str, Any]
     predicted_wh: float
     created_at: datetime
+
+
+class ComparisonMetrics(BaseModel):
+    mae: float | None
+    rmse: float | None
+    r2: float | None
+
+
+class ComparisonPoint(BaseModel):
+    timestamp: datetime
+    actual_wh: float
+    predicted_wh: float
+
+
+class CompareResponse(BaseModel):
+    count: int
+    downsampled: bool
+    model_version: str
+    includes_training_data: bool | None  # None when the training period is not known
+    metrics: ComparisonMetrics
+    points: list[ComparisonPoint]
