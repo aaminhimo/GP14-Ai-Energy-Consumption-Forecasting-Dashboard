@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Replay - AI Energy Consumption Forecasting Dashboard</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav id="nav" aria-label="Pages"></nav>
+  <main>
+    <h1>Simulated live replay</h1>
+    <p>Plays past readings as if they were arriving now. At speed 60 there is a new reading every 10 seconds, and at speed 600 every second.</p>
+
+    <form id="settings" class="controls" novalidate>
+      <label>Start time
+        <input type="datetime-local" id="start-ts" value="2016-05-21T08:00" required>
+      </label>
+      <label>Speed (1 to 600)
+        <input type="number" id="speed" min="1" max="600" step="1" value="60" required>
+      </label>
+      <label>Alert above (Wh)
+        <input type="number" id="threshold" min="0" step="any" value="400" required>
+      </label>
+      <button type="submit" id="start">Start</button>
+      <button type="button" id="pause" class="secondary" disabled>Pause</button>
+      <button type="button" id="stop" class="secondary" disabled>Stop</button>
+    </form>
+
+    <p id="message" class="message" role="status" hidden></p>
+    <p id="alert" class="message error" role="alert" hidden></p>
+
+    <p>Status: <strong id="status">not started</strong> · Readings: <span id="reading-count">0</span> · Alerts: <span id="alert-count">0</span></p>
+    <div id="chart-replay" class="chart" hidden></div>
+  </main>
+  <script src="vendor/plotly-basic.min.js"></script>
+  <script src="nav.js"></script>
+  <script src="replay.js"></script>
+</body>
+</html>
