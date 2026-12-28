@@ -9,7 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy.exc import SQLAlchemyError
 
 from src.backend.app import config
-from src.backend.app.api import measurements, predictions
+from src.backend.app.api import compare, measurements, predictions
 from src.backend.app.db import Base
 from src.ml.model_store import MODEL_PATH, model_store
 
@@ -33,6 +33,7 @@ async def lifespan(app):
 app = FastAPI(title="AI Energy Consumption Forecasting Dashboard", lifespan=lifespan)
 app.include_router(measurements.router)
 app.include_router(predictions.router)
+app.include_router(compare.router)
 
 
 @app.exception_handler(RequestValidationError)

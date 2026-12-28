@@ -2,7 +2,7 @@
 // When a page is built, set its "ready" value to true.
 const PAGES = [
   { name: "History", file: "history.html", ready: true },
-  { name: "Comparison", file: "compare.html", ready: false },
+  { name: "Comparison", file: "compare.html", ready: true },
   { name: "What-if", file: "whatif.html", ready: false },
   { name: "Replay", file: "replay.html", ready: false },
   { name: "Alerts", file: "alerts.html", ready: false },
