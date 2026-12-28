@@ -74,7 +74,8 @@ Returns the newest reading first. `count` is the number of all matching alerts, 
 | CSV export | `tests/integration/test_reports_api.py` | Same values as the JSON report | FR-16 |
 | No model | `tests/integration/test_reports_api.py` | Report without error values | FR-16 |
 | Invalid requests, no data | both files | `422`, `503` | NFR-03 |
-| Alerts and Reports pages, download the CSV file | `tests/system/test_alerts_reports_pages.py` | Tables, chart and file match the API; clear messages | FR-15, FR-16 |
+| Alerts page | `tests/system/test_alerts_page.py` | The table matches the API; clear messages | FR-15 |
+| Reports page, download the CSV file | `tests/system/test_reports_page.py` | Tables, chart and file match the API; clear messages | FR-16 |
 
 ## Done when
 - A reading above the threshold creates one alert, and the log shows it.
