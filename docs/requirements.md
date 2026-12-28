@@ -44,7 +44,7 @@ Full descriptions: [use_case_descriptions.md](use_case_descriptions.md).
 | NFR-01 | Performance | A history query for one month returns in < 2 s on a laptop; charts downsample above 5,000 points. | Integration test with timing |
 | NFR-02 | Performance | A single `/api/predict` call returns in < 500 ms (model cached in memory). | Integration test |
 | NFR-03 | Reliability | Invalid input returns HTTP 422 with field errors; a missing model returns 503; the API never crashes on bad input. | API tests |
-| NFR-04 | ML quality | The next-step model beats persistence and the what-if model beats the mean baseline on the test set (MAE). | `tests/ml` + metrics report |
+| NFR-04 | ML quality | The next-step model beats persistence and the what-if model beats the mean baseline on the test set (MAE). | Training command + metrics report |
 | NFR-05 | Maintainability | Code is layered (api / services / models) and every working increment ships with passing automated tests. | Code review, CI run |
 | NFR-06 | Portability | Runs from README instructions on a clean Windows/macOS/Linux machine with Python 3.11+. | Clean-machine run before v1.0.0 |
 | NFR-07 | Data governance | The full dataset and secrets are never committed; the dataset licence (CC BY 4.0) is credited. | PR checklist |
