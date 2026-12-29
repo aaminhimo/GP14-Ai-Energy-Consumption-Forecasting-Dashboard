@@ -1,14 +1,14 @@
 %% DFD level 1
 flowchart LR
   UCI[UCI Repository]:::ext
-  AD1[Administrator]:::ext
-  AD3[Administrator]:::ext
-  EM2[Energy Manager]:::ext
-  EM4[Energy Manager]:::ext
-  EM5[Energy Manager]:::ext
-  EM6[Energy Manager]:::ext
-  EM7[Energy Manager]:::ext
-  EM8[Energy Manager]:::ext
+  DS1[Data Scientist]:::ext
+  DS3[Data Scientist]:::ext
+  EA2[Energy Analyst]:::ext
+  BM4[Building Manager]:::ext
+  EA5[Energy Analyst]:::ext
+  BM6[Building Manager]:::ext
+  BM7[Building Manager]:::ext
+  BM8[Building Manager]:::ext
   P1(("1.0<br/>Ingest and<br/>validate data")):::proc
   P2(("2.0<br/>Serve historical<br/>data")):::proc
   P3(("3.0<br/>Train and<br/>evaluate model")):::proc
@@ -22,40 +22,40 @@ flowchart LR
   D3[("D3 Predictions")]:::store
   D4[("D4 Alerts and<br/>thresholds")]:::store
   UCI -->|dataset CSV| P1
-  AD1 -->|run ingest| P1
-  P1 -->|ingestion report| AD1
+  DS1 -->|run ingest| P1
+  P1 -->|ingestion report| DS1
   P1 -->|validated rows| D1
-  EM2 -->|date range| P2
+  EA2 -->|date range| P2
   D1 -->|measurements| P2
-  P2 -->|charts, summaries| EM2
-  AD3 -->|run training| P3
+  P2 -->|charts, summaries| EA2
+  DS3 -->|run training| P3
   D1 -->|training data| P3
   P3 -->|model, metrics| D2
-  P3 -->|metrics report| AD3
-  EM4 -->|what-if inputs| P4
+  P3 -->|metrics report| DS3
+  BM4 -->|what-if inputs| P4
   D2 -->|model| P4
-  P4 -->|predicted Wh| EM4
+  P4 -->|predicted Wh| BM4
   P4 -->|prediction record| D3
-  EM5 -->|period| P5
+  EA5 -->|period| P5
   D1 -->|actual values| P5
   D3 -->|predicted values| P5
-  P5 -->|overlay chart, MAE, RMSE, R2| EM5
-  EM6 -->|start, pause, stop, speed| P6
+  P5 -->|overlay chart, MAE, RMSE, R2| EA5
+  BM6 -->|start, pause, stop, speed| P6
   D1 -->|readings in time order| P6
   P6 -->|current reading| P4
   P4 -->|predicted Wh| P6
-  P6 -->|live readings| EM6
+  P6 -->|live readings| BM6
   P6 -->|current reading| P7
   P4 -->|predicted Wh| P7
-  EM7 -->|thresholds| P7
+  BM7 -->|thresholds| P7
   P7 -->|thresholds, alert records| D4
   D4 -->|alert log| P7
-  P7 -->|alert notice, alert log| EM7
-  EM8 -->|report request| P8
+  P7 -->|alert notice, alert log| BM7
+  BM8 -->|report request| P8
   D1 -->|trends| P8
   D3 -->|errors| P8
   D4 -->|alerts| P8
-  P8 -->|report, CSV export| EM8
+  P8 -->|report, CSV export| BM8
   classDef ext fill:#fff3cd,stroke:#8a6d3b,color:#000
   classDef proc fill:#d6eaf8,stroke:#1f618d,color:#000
   classDef store fill:#d5f5e3,stroke:#1e8449,color:#000
