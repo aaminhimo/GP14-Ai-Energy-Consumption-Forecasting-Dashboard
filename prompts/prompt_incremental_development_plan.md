@@ -36,6 +36,6 @@ Revise the existing incremental development plan by separating Increment 0.1 int
 
 ## Results and review
 - **Output file:** `docs/incremental_development_plan.md`
-- **Pull request:** To be added by the team.
-- **Reviewer:** To be completed by the team.
-- **Review findings / corrections:** To be completed after checking the revised plan against the original.
+- **Pull request:** https://github.com/aaminhimo/GP14-Ai-Energy-Consumption-Forecasting-Dashboard/pull/13
+- **Reviewer:** No review was recorded for PR #13.
+- **Review findings / corrections:** The plan was later shortened, and the file was renamed from `incremental_development_plan (2).md` in https://github.com/aaminhimo/GP14-Ai-Energy-Consumption-Forecasting-Dashboard/pull/23.

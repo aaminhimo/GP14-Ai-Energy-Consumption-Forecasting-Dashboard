@@ -37,6 +37,6 @@ Prepare the missing use case and data flow diagrams for Group 14's project so th
 
 ## Results and review
 - **Output files:** `uml/use case/use_case_diagram.md` and `uml/data flow diagrams/data_flow_diagrams.md`
-- **Pull request:** To be added by the team.
-- **Reviewer:** To be completed by the team.
-- **Review findings / corrections:** To be completed after checking the diagrams against the project.
+- **Pull request:** https://github.com/aaminhimo/GP14-Ai-Energy-Consumption-Forecasting-Dashboard/pull/12 and https://github.com/aaminhimo/GP14-Ai-Energy-Consumption-Forecasting-Dashboard/pull/16
+- **Reviewer:** No review was recorded for PR #12 and PR #16.
+- **Review findings / corrections:** The final diagrams are SVG files with editable sources. Missing prediction flows were added to the data flow diagrams in https://github.com/aaminhimo/GP14-Ai-Energy-Consumption-Forecasting-Dashboard/pull/40. The users, and the use case numbers, did not match `docs/requirements.md`; this was corrected in https://github.com/aaminhimo/GP14-Ai-Energy-Consumption-Forecasting-Dashboard/pull/65 (use case diagram) and https://github.com/aaminhimo/GP14-Ai-Energy-Consumption-Forecasting-Dashboard/pull/69 (data flow diagrams).

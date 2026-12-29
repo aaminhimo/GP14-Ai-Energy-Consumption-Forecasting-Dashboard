@@ -35,7 +35,7 @@ Every version is tagged in GitHub **after** its pull request is merged into `mai
 | v0.8.0 | Working | What-if and replay | what-if form, live replay, tests | `src/frontend/` |
 | v0.9.0-design | Design | Alerts and reports | alert rules, report layout, deployment view | FR-14–FR-16 |
 | v0.9.0 | Working | Alerts and reports | threshold alerts, alert log, report + CSV export, tests | `tests/` |
-| v1.0.0 | Final | Integrated release | final diagrams, full traceability, run instructions, PDF report | all |
+| v1.0.0 | Final | Integrated release | final diagrams, full traceability, run instructions | all |
 
 ## Status
 

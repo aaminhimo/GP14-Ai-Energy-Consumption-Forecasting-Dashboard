@@ -4,7 +4,7 @@
 **Requirements:** FR-07, FR-08, NFR-03; supports FR-09, FR-10, FR-12 and FR-13.  
 **Related design:** UC-05, SD-03, [ML pipeline](ml_pipeline.md), [what-if and replay design](whatif_replay_design.md), [API contract](api_contract.md), [ERD](../uml/data/erd.mmd).
 
-**Review status:** Design [#47](https://github.com/aaminhimo/GP14-Ai-Energy-Consumption-Forecasting-Dashboard/pull/47) approved and merged (tag `v0.6.0-design`). Implementation and tests [#49](https://github.com/aaminhimo/GP14-Ai-Energy-Consumption-Forecasting-Dashboard/pull/49) locally verified; final review and merge pending.
+**Review status:** Design [#47](https://github.com/aaminhimo/GP14-Ai-Energy-Consumption-Forecasting-Dashboard/pull/47) approved and merged (tag `v0.6.0-design`). Implementation and tests [#49](https://github.com/aaminhimo/GP14-Ai-Energy-Consumption-Forecasting-Dashboard/pull/49) approved by Kareem Qasmiya and merged (tag `v0.6.0`).
 
 ## 1. Scope and dependencies
 
@@ -182,4 +182,4 @@ python -m uvicorn src.backend.app.main:app --host 127.0.0.1 --port 8000
 
 Use `http://127.0.0.1:8000/docs` to inspect and exercise the API. A fresh application without a model artifact returns 503 for prediction operations; historical measurement endpoints remain usable when measurements are present.
 
-**Status:** implementation and local verification complete. Final PR #49 review and merge pending. Working version tag deferred until the group creates working tags at the end of the project.
+**Status:** complete. PR #49 was approved by Kareem Qasmiya and merged, and the version is tagged `v0.6.0`.
