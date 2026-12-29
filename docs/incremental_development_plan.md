@@ -26,7 +26,7 @@ Every version is tagged in GitHub **after** its pull request is merged into `mai
 | v0.4.0-design | Design | History dashboard | page layout, chart list, UI test scenarios | FR-03, FR-04 |
 | v0.4.0 | Working | History dashboard | history page with charts and summaries, system test | `src/frontend/`, `tests/system` |
 | v0.5.0-design | Design | ML pipeline | final `ml_pipeline.md` (features, split, metrics) | FR-05, FR-06 |
-| v0.5.0 | Working | ML training | training script, baseline vs model report, saved model | `src/ml/`, `tests/ml` |
+| v0.5.0 | Working | ML training | training script, baseline vs model report, saved model | `src/ml/`, `tests/unit`, `tests/integration` |
 | v0.6.0-design | Design | Prediction service | class diagram, `/predict` contract | FR-07, FR-08 |
 | v0.6.0 | Working | Prediction API | `/api/predict`, `/api/predictions`, tests | `src/backend/app/services/`, `tests/` |
 | v0.7.0-design | Design | Actual vs predicted | activity diagram, metric definitions | FR-09, FR-10 |
@@ -39,11 +39,7 @@ Every version is tagged in GitHub **after** its pull request is merged into `mai
 
 ## Status
 
-| Version | Status |
-|---|---|
-| v0.1.0-design | Done when its pull requests are merged and the tag is pushed |
-| v0.1.0 | To finish before Oral Examination 1 (checklist below) |
-| v0.2.0-design onward | Planned, not started |
+Every version from v0.1.0-design to v0.9.0 is merged and tagged, and v1.0.0 is the final release. The [AI development log](ai_development_log.md) has the pull request and review of each one.
 
 ## What each increment means
 
