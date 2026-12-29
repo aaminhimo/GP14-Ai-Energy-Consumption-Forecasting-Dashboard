@@ -15,19 +15,19 @@
 | Energy Database | SQLite file `data/energy.db` | Persistent store; schema in the [ERD](data_model.md) | `src/backend/app/models.py` | FR-01, FR-08, FR-15 |
 | Model Artifact Store | joblib + JSON files in `models/` | Versioned trained model + metrics, loaded by the API | `src/ml/model_store.py` | FR-06, FR-07 |
 
-## API contract (planned endpoints)
+## API endpoints
 
 | Method | Path | Purpose | Increment |
 |---|---|---|---|
-| GET | `/api/health` | Liveness and model-loaded flag | v0.1.0 |
-| GET | `/api/measurements?start&end&fields` | Historical readings for a date range | v0.1.0 |
-| GET | `/api/measurements/summary?start&end` | Min/mean/max per variable | v0.1.0 |
-| POST | `/api/predict` | What-if prediction from conditions | v0.3.0 |
-| GET | `/api/predictions?source&limit` | Stored prediction history | v0.3.0 |
-| GET | `/api/compare?start&end` | Actual vs predicted series + MAE/RMSE/R² | v0.4.0 |
-| POST / GET / PATCH | `/api/replay`, `/api/replay/{id}/next`, `/api/replay/{id}` | Simulated live replay session | v0.5.0 |
-| GET | `/api/alerts` | Alert log | v0.6.0 |
-| GET | `/api/reports/summary?start&end&format=json\|csv` | Integrated report and export | v0.6.0 |
+| GET | `/api/health` | Liveness and model-loaded flag | v0.1.0, model flag v0.6.0 |
+| GET | `/api/measurements?start&end&fields` | Historical readings for a date range | v0.3.0 |
+| GET | `/api/measurements/summary?start&end` | Min/mean/max per variable | v0.3.0 |
+| POST | `/api/predict` | What-if prediction from conditions | v0.6.0 |
+| GET | `/api/predictions?limit&offset`, `/api/predictions/{id}` | Stored prediction history | v0.6.0 |
+| GET | `/api/compare?start&end` | Actual vs predicted series + MAE/RMSE/R² | v0.7.0 |
+| POST / GET / PATCH | `/api/replay`, `/api/replay/{id}/next`, `/api/replay/{id}` | Simulated live replay session | v0.8.0 |
+| GET | `/api/alerts?start&end&limit&offset` | Alert log | v0.9.0 |
+| GET | `/api/reports/summary?start&end&format=json\|csv` | Integrated report and export | v0.9.0 |
 
 ## Why these containers
 

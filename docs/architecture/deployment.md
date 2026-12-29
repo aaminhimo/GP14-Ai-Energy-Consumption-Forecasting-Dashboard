@@ -1,6 +1,6 @@
 # Deployment View
 
-> Source: [`uml/c4/c4_deployment.mmd`](../../uml/c4/c4_deployment.mmd). Run with `docker compose up --build`.
+> Source: [`uml/c4/c4_deployment.mmd`](../../uml/c4/c4_deployment.mmd). Rendered: [`uml/rendered/c4_deployment.png`](../../uml/rendered/c4_deployment.png) · Version: v1.0.0. Run with `docker compose up --build`.
 
 ```mermaid
 %% Deployment view: one Docker container on the user's machine (docker-compose.yml)
