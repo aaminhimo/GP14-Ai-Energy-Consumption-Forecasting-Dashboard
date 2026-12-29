@@ -28,7 +28,7 @@
 | Diagram | Description |
 |---|---|
 | [Architecture overview](docs/architecture.md) | Summary of the architecture and links to every diagram page |
-| [Use case diagram](uml/use%20case/usecase.svg) | Energy Manager, Administrator and UCI Repository with use cases UC-01…UC-07 |
+| [Use case diagram](uml/use%20case/usecase.svg) | Data Scientist, Energy Analyst, Building Manager and UCI Repository with use cases UC-01…UC-07 |
 | [Use case descriptions](docs/use_case_descriptions.md) | Main and alternative flows of each use case |
 | [C4 L1: System Context](docs/architecture/c4_context.md) | Users, the dashboard and the UCI data source |
 | [C4 L2: Containers](docs/architecture/c4_container.md) | Web dashboard, backend API, ingestion job, training pipeline, SQLite DB, model store |
