@@ -12,7 +12,7 @@ This page is the entry point to the architecture. Each diagram has its own page 
 | C4 Level 2: Containers | [c4_container.md](architecture/c4_container.md) | `uml/c4/c4_container.mmd` | v0.1.0-design |
 | Sequence diagrams SD-01…SD-05 (container level) | [sequence_diagrams.md](architecture/sequence_diagrams.md) | `uml/sequence/*.mmd` | v0.1.0-design |
 | ERD / data model | [data_model.md](architecture/data_model.md) | `uml/data/erd.mmd` | v0.1.0-design |
-| Use case diagram | [usecase.svg](../uml/use%20case/usecase.svg) | `uml/use case/usecase.svg` | v0.1.0-design |
+| Use case diagram | [usecase.svg](../uml/use%20case/usecase.svg) | `uml/use case/usecase.drawio` | v1.0.0 |
 | Component view (backend modules) | [c4_component.md](architecture/c4_component.md) | `uml/c4/c4_component.mmd` | v1.0.0 |
 | Class diagram: ingestion | [class_ingestion.png](../uml/rendered/class_ingestion.png) | `uml/class/class_ingestion.mmd` | v0.2.0-design |
 | Class diagram: training | [class_training.svg](../uml/rendered/class_training.svg) | `uml/class/class_training.mmd` | v0.5.0-design |
