@@ -51,4 +51,4 @@ On a clean copy of `main`, with the full dataset and a trained model:
 ## Results
 | Date | Version | Computer | Result | Checked by |
 |---|---|---|---|---|
-| _to fill in_ | v1.0.0 | _to fill in_ | _to fill in_ | _to fill in_ |
+| 29 Dec 2026 | v1.0.0 | Windows, Python 3.12, fresh clone | 239 tests passed with 3 warnings; environment check, data load, training and steps 2–7 passed; API documentation opened at `/docs` | Mohammad Wadi |
