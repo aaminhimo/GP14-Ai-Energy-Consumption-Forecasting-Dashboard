@@ -39,4 +39,4 @@ Produce the project's requirements specification (use cases, functional and non-
 ## Results and review
 - **Output files:** `docs/requirements.md`, `docs/traceability_matrix.md`
 - **Pull request:** #10 (`docs/requirements`). Content first produced on 2026-11-11 and re-uploaded from `backup/main-before-reset` after the agreed reset of `main`.
-- **Reviewer:** _to be completed by the reviewer of PR #10_
+- **Reviewer:** No review was recorded for PR #10.
