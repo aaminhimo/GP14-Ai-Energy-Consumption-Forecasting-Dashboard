@@ -222,9 +222,9 @@ __marimo__/
 
 # ---- Group 14 project rules ----
 # Full dataset, local database and trained models are never committed (instructor rule, NFR-07)
-data/raw/*
-!data/raw/*.dvc
-!data/raw/.gitignore
+data/raw/*.csv
+data/raw/*.zip
+data/raw/*.part
 data/*.db
 models/*.joblib
 models/metrics.json
