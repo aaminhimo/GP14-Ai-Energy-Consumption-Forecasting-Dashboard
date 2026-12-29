@@ -46,7 +46,7 @@ Both modes pass the test MAE acceptance criterion for the recorded run v0.5.0-20
 
 Kareem independently reproduced the earlier 34 passing tests and evaluation scores, but found that the previous selected what-if model used only time features. Although that model had a lower test MAE of 37.508 Wh, it was unsuitable for interactive environmental scenarios. The corrected what-if model receives all 30 features and achieves a positive test R2 of 0.098. The next-step model retains all 34 features and the current-interval timing contract.
 
-The actual trained what-if artifact was checked on 2,960 validation rows by varying one input from its 10th to 90th validation percentile while keeping time and all other inputs fixed. Predictions changed on 2,696 rows for t1, 2,644 rows for rh_1 and 2,639 rows for lights_wh. These checks demonstrate sensitivity to representative inputs, not a guaranteed response to every change or a causal effect. The reuse of the test set and the modest what-if R2 remain limitations. Review of the correction is pending.
+The actual trained what-if artifact was checked on 2,960 validation rows by varying one input from its 10th to 90th validation percentile while keeping time and all other inputs fixed. Predictions changed on 2,696 rows for t1, 2,644 rows for rh_1 and 2,639 rows for lights_wh. These checks demonstrate sensitivity to representative inputs, not a guaranteed response to every change or a causal effect. The reuse of the test set and the modest what-if R2 remain limitations. Kareem Qasmiya reviewed the correction and approved it in pull requests #28, #29 and #30.
 
 ## Interfaces, artifacts and experiment tracking
 
